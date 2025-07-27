@@ -35,6 +35,8 @@
   font-size: 12px;
   font-weight: bold;
   padding: 0 12px;
+  min-height: 16px;
+  flex-grow: 0;
 }
 
 .c-control__input-wrap {
@@ -92,7 +94,13 @@
     }
   }
 
+  &:is(input[type="file"]) {
+    display: none;
+  }
+
   &:is(input[type="date"]) {
+    padding-right: 12px;
+
     &::-webkit-calendar-picker-indicator {
       opacity: 0;
     }

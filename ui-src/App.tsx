@@ -1,37 +1,60 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { formatToYYYYMMDD } from './helpers';
 import './App.css';
 import ShareControl from './ShareControl';
 import Control from './Control';
 import Button from './Button';
-import EmojiPicker from '@emoji-mart/react';
-import customStyles from "./EmojiPicker.css?inline";
+import Select from './Select';
+import DateControl from './DateControl';
+import ColorInput from './ColorControl';
+import MoodControls from './MoodControls';
+import PostControls from './PostControls';
+import EventControls from './EventControls';
+import SwatchControls from './SwatchControls';
+import PollControls from './PollControls';
+import ImageControls from './ImageControls';
 
 const App = () => {
-  const [share, setShare] = useState("swatch");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [share, setShare] = useState("image");
   const [post, setPost] = useState("");
-  const [feeling, setFeeling] = useState("🎨");
+  const [mood, setMood] = useState("🎨");
   const [event, setEvent] = useState({
     timestamp: Date.now(),
     name: "",
-    details: "",
-    reservations: []
+    details: ""
   });
   const [swatch, setSwatch] = useState({
     type: "solid",
     solid: "#1877F2",
     gradient: ["#1877F2", "#052D61"]
   });
-
-  useEffect(() => {
-    if (share === "mood") {
-      const emojiPicker = document.querySelector('em-emoji-picker');
-      const shadow = emojiPicker.shadowRoot;
-      const style = document.createElement('style');
-      style.textContent = customStyles;
-      shadow.appendChild(style);
+  const [poll, setPoll] = useState({
+    type: "text",
+    title: "",
+    options: {
+      text: { a: "", b: "" },
+      color: { a: "#1877F2", b: "#052D61"},
+      gradient: { a: ["#ffffff", "#000000"], b: ["#1877F2", "#052D61"] }
     }
-  }, [share]);
+  });
+  const [image, setImage] = useState({
+    name: "Add image",
+    url: ""
+  });
+
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Preview in UI
+    const reader = new FileReader();
+    reader.onload = () => setImage({name: file.name, url: reader.result as string});
+    reader.readAsDataURL(file);
+    // Send to plugin
+    // const bytes = new Uint8Array(await file.arrayBuffer());
+    // parent.postMessage({ pluginMessage: { type: 'upload-image', bytes } }, '*');
+  };
 
   return (
     <main className="c-app">
@@ -49,117 +72,66 @@ const App = () => {
                 modifier="emoji"
                 disabled={true}
                 as="input"
-                id="mood-feeling"
-                label="Feeling"
-                value={feeling} />
+                label="Mood"
+                value={mood} />
             : null
           }
           {
             share === "event"
-            ? <Control
-                type="date"
-                as="input"
-                id="event-date"
+            ? <DateControl
                 label="Date"
-                rightReadOnly={true}
                 value={formatToYYYYMMDD(event.timestamp)}
-                onChange={(e) => setEvent({...event, timestamp: e.target.valueAsNumber})} />
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEvent({...event, timestamp: e.target.valueAsNumber})} />
             : null
           }
           {
             share === "swatch"
-            ? <Control
-                as="select"
-                id="swatch-type"
+            ? <Select
                 label="Swatch"
                 value={swatch.type}
                 onChange={(e) => setSwatch({...swatch, type: e.target.value})}>
                 <option value="solid">Solid</option>
                 <option value="gradient">Gradient</option>
-              </Control>
+              </Select>
+            : null
+          }
+          {
+            share === "poll"
+            ? <Select
+                label="Options"
+                value={poll.type}
+                onChange={(e) => setPoll({...poll, type: e.target.value})}>
+                <option value="text">Text</option>
+                <option value="color">Color</option>
+                <option value="gradient">Gradient</option>
+              </Select>
             : null
           }
         </div>
-        {
-          share === "post"
-          ? <Control
-              as="textarea"
-              id="post-text"
-              label="Text"
-              placeholder="What's on your mind..."
-              onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setPost(e.target.value)} />
-          : null
-        }
-        {
-          share === "mood"
-          ? <EmojiPicker
-              skinTonePosition="none"
-              previewPosition="none"
-              navPosition="none"
-              dynamicWidth={true}
-              icons="outline"
-              onEmojiSelect={(e) => setFeeling(e.native)} />
-          : null
-        }
-        {
-          share === "event"
-          ? <>
-              <Control
-                as="input"
-                id="event-name"
-                label="Name"
-                placeholder="Event name..."
-                value={event.name}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEvent({...event, name: e.target.value})} />
-              <Control
-                as="textarea"
-                id="event-details"
-                label="Details"
-                placeholder="Event details..."
-                value={event.details}
-                onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setEvent({...event, details: e.target.value})} />
-            </>
-          : null
-        }
-        {
-          share === "swatch"
-          ? <>
-              <div className="c-control-group">
-                {
-                  swatch.type === "solid"
-                  ? <Control
-                      as="input"
-                      type="color"
-                      id="swatch-color"
-                      label="Color"
-                      value={swatch.solid}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, solid: e.target.value})} />
-                  : <>
-                      <Control
-                        as="input"
-                        type="color"
-                        id="swatch-gradient-0"
-                        label="Color 1"
-                        value={swatch.gradient[0]}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, gradient: [e.target.value, swatch.gradient[1]]})} />
-                      <Control
-                        as="input"
-                        type="color"
-                        id="swatch-gradient-1"
-                        label="Color 2"
-                        value={swatch.gradient[1]}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, gradient: [swatch.gradient[0], e.target.value]})} />
-                    </>
-                }
-              </div>
-              <div 
-                className="c-app__swatch"
-                style={{
-                  background: swatch.type === "solid" ? swatch.solid : `linear-gradient(90deg, ${swatch.gradient[0]}, ${swatch.gradient[1]})`
-                }} />
-            </>
-          : null
-        }
+        <PostControls
+          share={share}
+          setPost={setPost} />
+        <MoodControls
+          share={share}
+          setMood={setMood} />
+        <EventControls
+          share={share}
+          event={event}
+          setEvent={setEvent} />
+        <SwatchControls
+          share={share}
+          swatch={swatch}
+          setSwatch={setSwatch} />
+        <PollControls
+          share={share}
+          poll={poll}
+          setPoll={setPoll} />
+        <ImageControls
+          share={share}
+          inputRef={fileInputRef}
+          handleFileChange={handleFileChange}
+          image={image}
+          setImage={setImage}/>
         <Button
           type="primary">
           Share

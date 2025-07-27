@@ -1,5 +1,6 @@
 import React from 'react';
-import Control from './Control';
+// import Control from './Control';
+import Select from './Select';
 
 const ShareControl = ({
   ...props
@@ -18,18 +19,16 @@ const ShareControl = ({
     value: "event"
   },{
     label: "A/B Poll",
-    value: "ab-poll"
+    value: "poll"
   },{
     label: "Swatch",
     value: "swatch"
   }];
 
   return (
-    <Control
+    <Select
       { ...props }
-      as="select"
-      label="Share"
-      id="share">
+      label="Share">
       {
         controlOptions.map((opt) => (
           <option
@@ -39,7 +38,7 @@ const ShareControl = ({
           </option>
         ))
       }
-    </Control>
+    </Select>
   )
 }
 
