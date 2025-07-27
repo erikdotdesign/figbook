@@ -62,6 +62,7 @@
   --border-z3: var(--border-base) var(--color-border-z3);
   --color-text-light: color-mix(in srgb, var(--color-text-base) 75%, transparent);
   --color-text-lighter: color-mix(in srgb, var(--color-text-base) 50%, transparent);
+  --control-addon-size: 40px;
 }
 
 .c-app {
@@ -87,6 +88,13 @@
   font-weight: bold;
   color: var(--color-text-base);
   padding: 8px 0 16px 0;
+}
+
+.c-app__swatch {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: var(--border-radius);
+  margin: 8px 0;
 }
 
 em-emoji-picker {

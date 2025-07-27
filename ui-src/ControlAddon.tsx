@@ -11,7 +11,7 @@ const ControlAddon = ({
   children: React.ReactNode;
 }) => {
   return (
-    <span className={`c-control__addon c-control__addon--${type} ${readOnly ? `c-control__addon--read-only` : ""}`}>
+    <span className={`c-control__addon c-control__addon--${type} ${readOnly === true ? `c-control__addon--read-only` : ""}`}>
       { children }
     </span>
   )
