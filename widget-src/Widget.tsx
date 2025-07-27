@@ -14,7 +14,7 @@ const Widget = () => {
       spacing={12}
       onClick={async () => {
         await new Promise((resolve) => {
-          figma.showUI(__html__)
+          figma.showUI(__html__, {width: 350, height: 520, themeColors: true})
           figma.ui.on('message', (msg) => {
             if (msg === 'hello') {
               figma.notify(`Hello Widgets`)

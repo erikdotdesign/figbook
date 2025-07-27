@@ -1,0 +1,110 @@
+.c-control-group {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+
+  .c-control {
+    width: 50%;
+
+    &:only-child {
+      width: 100%;
+    }
+  }
+}
+
+.c-control {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 8px;
+
+  &.c-control--emoji {
+    .c-control__input {
+      text-align: center;
+      max-height: 40px;
+      font-size: 24px;
+      line-height: 40px;
+    }
+  }
+}
+
+.c-control__label {
+  font-family: var(--font-family);
+  color: var(--color-text-base);
+  line-height: 16px;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 0 12px;
+}
+
+.c-control__input-wrap {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+}
+
+.c-control__input {
+  display: block;
+  font-family: var(--font-family);
+  background: var(--color-bg-z1);
+  box-shadow: var(--border-z1);
+  line-height: 16px;
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 12px;
+  color: var(--color-text-base);
+
+  &:hover {
+    box-shadow: var(--border-z2);
+  }
+
+  &:focus {
+    box-shadow: var(--border-input-focus);
+  }
+
+  &:is(select) {
+    cursor: pointer;
+  }
+
+  &:is(textarea) {
+    min-height: 132px;
+  }
+
+  &:is(input[type="color"]) {
+    cursor: pointer;
+    height: 40px;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+}
+
+.c-control__addon {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  svg {
+    fill: var(--color-text-light);
+  }
+
+  &.c-control__addon--right {
+    right: 0;
+  }
+
+  &.c-control__addon--left {
+    left: 0;
+  }
+
+  &.c-control__addon--read-only {
+    pointer-events: none;
+  }
+}
