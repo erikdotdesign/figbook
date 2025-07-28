@@ -13,6 +13,7 @@ export type ControlProps =  React.InputHTMLAttributes<HTMLInputElement | HTMLSel
   leftReadOnly?: boolean;
   right?: React.ReactNode;
   rightReadOnly?: boolean;
+  icon?: boolean;
 };
 
 const Control = ({
@@ -26,10 +27,11 @@ const Control = ({
   leftReadOnly,
   right,
   rightReadOnly,
+  icon,
   ...props
 }: ControlProps) => {
   return (
-    <label className={`c-control ${modifier ? `c-control--${modifier}` : ""} ${props.type === "file" ? `c-control--file` : ""}`}>
+    <label className={`c-control ${modifier ? `c-control--${modifier}` : ""} ${props.type === "file" ? `c-control--file` : ""} ${icon ? `c-control--icon` : ""}`}>
       <div className="c-control__label">
         { label }
       </div>

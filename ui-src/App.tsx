@@ -1,12 +1,10 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { formatToYYYYMMDD } from './helpers';
+import { formatToYYYYMMDD, formatToHHMM } from './helpers';
 import './App.css';
 import ShareControl from './ShareControl';
 import Control from './Control';
 import Button from './Button';
 import Select from './Select';
-import DateControl from './DateControl';
-import ColorInput from './ColorControl';
 import MoodControls from './MoodControls';
 import PostControls from './PostControls';
 import EventControls from './EventControls';
@@ -16,26 +14,35 @@ import ImageControls from './ImageControls';
 
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [share, setShare] = useState("image");
-  const [post, setPost] = useState("");
+  const [share, setShare] = useState("poll");
+  const [post, setPost] = useState({
+    text: "",
+    background: {
+      type: "solid",
+      solid: "#29B6F6",
+      gradient: ["#29B6F6", "#0288D1"]
+    }
+  });
   const [mood, setMood] = useState("🎨");
   const [event, setEvent] = useState({
-    timestamp: Date.now(),
+    date: formatToYYYYMMDD(Date.now()),
+    time: formatToHHMM(Date.now()),
     name: "",
-    details: ""
+    location: ""
   });
   const [swatch, setSwatch] = useState({
     type: "solid",
-    solid: "#1877F2",
-    gradient: ["#1877F2", "#052D61"]
+    name: "",
+    solid: "#29B6F6",
+    gradient: ["#29B6F6", "#0288D1"]
   });
   const [poll, setPoll] = useState({
     type: "text",
     title: "",
     options: {
-      text: { a: "", b: "" },
-      color: { a: "#1877F2", b: "#052D61"},
-      gradient: { a: ["#ffffff", "#000000"], b: ["#1877F2", "#052D61"] }
+      text: { a: { value: "" }, b: { value: "" } },
+      color: { a: { name: "", value: "#29B6F6" }, b: { name: "", value: "#0288D1" }},
+      gradient: { a: {name: "", value: ["#ffffff", "#000000"]}, b: {name: "", value: ["#29B6F6", "#0288D1"]} }
     }
   });
   const [image, setImage] = useState({
@@ -69,19 +76,11 @@ const App = () => {
           {
             share === "mood"
             ? <Control
+                icon
                 modifier="emoji"
                 disabled={true}
                 as="input"
-                label="Mood"
                 value={mood} />
-            : null
-          }
-          {
-            share === "event"
-            ? <DateControl
-                label="Date"
-                value={formatToYYYYMMDD(event.timestamp)}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEvent({...event, timestamp: e.target.valueAsNumber})} />
             : null
           }
           {
@@ -110,6 +109,7 @@ const App = () => {
         </div>
         <PostControls
           share={share}
+          post={post}
           setPost={setPost} />
         <MoodControls
           share={share}
@@ -132,6 +132,8 @@ const App = () => {
           handleFileChange={handleFileChange}
           image={image}
           setImage={setImage}/>
+      </div>
+      <div className="c-app__footer">
         <Button
           type="primary">
           Share
