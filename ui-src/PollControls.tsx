@@ -1,6 +1,7 @@
 import React from 'react';
 import ColorControl from './ColorControl';
 import Control from './Control';
+import Select from './Select';
 
 const PollControls = ({
   share,
@@ -22,102 +23,117 @@ const PollControls = ({
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({...poll, title: e.target.value})} />
         <>
           {
-            ["a","b"].map((opt) => {
-              const displayOption = opt.toUpperCase();
-              const options = poll.options[poll.type as keyof typeof poll.options];
-              const option = options[opt as "a" | "b"];
-              const optionValue = option.value;
-              const optionName = option.name;
-              return (
-                <div className='c-control-group'>
-                  {
-                    poll.type === "gradient" || poll.type === "color"
-                    ? <Control
-                        as="input"
-                        label={`Option ${displayOption}`}
-                        placeholder="Swatch name..."
-                        value={optionName}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({...poll, 
+            Object.keys(poll.options).map((ab) => {
+              const displayOption = ab.toUpperCase();
+              const option = poll.options[ab];
+              if (poll.type === "text") {
+                return (
+                  <Control
+                    key={ab}
+                    as="input"
+                    type="text"
+                    label={`Option ${displayOption}`}
+                    placeholder={`Poll option ${displayOption}...`}
+                    value={option.text}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({
+                      ...poll, 
+                      options: { 
+                        ...poll.options, 
+                        [ab]: {
+                          ...option,
+                          text: e.target.value
+                        }
+                      } 
+                    })} />
+                )
+              } else if (poll.type === "swatch") {
+                const swatch = option.swatch;
+                return (
+                  <div className="c-control-group">
+                    <Control
+                      as="input"
+                      type="text"
+                      label={`Option ${displayOption}`}
+                      placeholder={`Swatch ${displayOption} name...`}
+                      value={swatch.name}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({
+                        ...poll, 
+                        options: { 
+                          ...poll.options, 
+                          [ab]: {
+                            ...option,
+                            swatch: {
+                              ...swatch,
+                              name: e.target.value
+                            }
+                          }
+                        } 
+                      })} />
+                    <div className="c-control-group">
+                      <Select
+                        value={swatch.type}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({
+                          ...poll, 
                           options: { 
                             ...poll.options, 
-                            [poll.type]: {
-                              ...options,
-                              [opt]: {
-                                ...option,
-                                name: e.target.value
+                            [ab]: {
+                              ...option,
+                              swatch: {
+                                ...swatch,
+                                type: e.target.value
                               }
                             }
                           } 
-                        })} />
-                    : null
-                  }
-                  {
-                    poll.type === "gradient"
-                  ? <div 
-                      key={opt}
-                      className="c-control-group">
+                        })}>
+                        <option value="solid">Solid</option>
+                        <option value="gradient">Gradient</option>
+                      </Select>
                       {
-                        (optionValue as string[]).map((color: string, colorIndex: number) => (
-                          <ColorControl
+                        swatch.type === "solid"
+                        ? <ColorControl
                             small
-                            key={colorIndex}
-                            // label={`${colorIndex === 0 ? `Swatch ${displayOption}` : ''}`}
-                            value={color}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({...poll, 
+                            value={swatch.solid}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({
+                              ...poll, 
                               options: { 
                                 ...poll.options, 
-                                [poll.type]: {
-                                  ...options,
-                                  [opt]: {
-                                    ...option,
-                                    value: colorIndex === 0 ? [e.target.value, optionValue[1]] : [optionValue[0], e.target.value]
+                                [ab]: {
+                                  ...option,
+                                  swatch: {
+                                    ...swatch,
+                                    solid: e.target.value
                                   }
                                 }
                               } 
                             })} />
-                        ))
+                        : swatch.gradient.map((color: string, colorIndex: number) => (
+                            <ColorControl
+                              key={colorIndex}
+                              small
+                              value={color}
+                              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                const updatedGradient = [...swatch.gradient];
+                                updatedGradient[colorIndex] = e.target.value;
+                                setPoll({
+                                  ...poll,
+                                  options: {
+                                    ...poll.options,
+                                    [ab]: {
+                                      ...option,
+                                      swatch: {
+                                        ...swatch,
+                                        gradient: updatedGradient,
+                                      },
+                                    },
+                                  },
+                                });
+                              }} />
+                          ))
                       }
                     </div>
-                  : poll.type === "text"
-                    ? <Control
-                        key={opt}
-                        as="input"
-                        type={poll.type}
-                        label={`Option ${displayOption}`}
-                        placeholder={`Poll option ${displayOption}...`}
-                        value={optionValue}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({...poll, 
-                          options: { 
-                            ...poll.options, 
-                            [poll.type]: {
-                              ...options,
-                              [opt]: {
-                                ...option,
-                                value: e.target.value
-                              }
-                            }
-                          } 
-                        })} />
-                    : <ColorControl
-                        key={opt}
-                        small
-                        // label={`Swatch ${displayOption}`}
-                        value={optionValue}
-                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPoll({...poll, 
-                          options: { 
-                            ...poll.options, 
-                            [poll.type]: {
-                              ...options,
-                              [opt]: {
-                                ...option,
-                                value: e.target.value
-                              }
-                            }
-                          } 
-                        })} />
-                  }
-                </div>
-              )
+                  </div>
+                )
+              }
             })
           }
         </>

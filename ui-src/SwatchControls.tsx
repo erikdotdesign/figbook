@@ -1,6 +1,7 @@
 import React from 'react';
 import ColorControl from './ColorControl';
 import Control from './Control';
+import Select from './Select';
 
 const SwatchControls = ({
   share,
@@ -21,30 +22,36 @@ const SwatchControls = ({
           placeholder="Name of the swatch..."
           value={swatch.name}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, name: e.target.value})} />
-        <>
+        <div className="c-control-group">
+          <Select
+            value={swatch.type}
+            onChange={(e) => setSwatch({...swatch, type: e.target.value})}>
+            <option value="solid">Solid</option>
+            <option value="gradient">Gradient</option>
+          </Select>
           {
             swatch.type === "solid"
             ? <ColorControl
                 small
                 value={swatch.solid}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, solid: e.target.value})} />
-            : <>
+            : swatch.gradient.map((color: string, colorIndex: number) => (
                 <ColorControl
                   small
-                  value={swatch.gradient[0]}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, gradient: [e.target.value, swatch.gradient[1]]})} />
-                <ColorControl
-                  small
-                  value={swatch.gradient[1]}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, gradient: [swatch.gradient[0], e.target.value]})} />
-              </>
+                  value={color}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    const updatedGradient = [...swatch.gradient];
+                    updatedGradient[colorIndex] = e.target.value;
+                    setSwatch({...swatch, gradient: updatedGradient});
+                  }} />
+              ))
           }
-        </>
-        {/* <div 
-          className="c-app__swatch"
-          style={{
-            background: swatch.type === "solid" ? swatch.solid : `linear-gradient(90deg, ${swatch.gradient[0]}, ${swatch.gradient[1]})`
-          }} /> */}
+          {/* <div 
+            className="c-app__swatch"
+            style={{
+              background: swatch.type === "solid" ? swatch.solid : `linear-gradient(90deg, ${swatch.gradient[0]}, ${swatch.gradient[1]})`
+            }} /> */}
+        </div>
       </div>
     : null
   )

@@ -32,9 +32,13 @@ const Control = ({
 }: ControlProps) => {
   return (
     <label className={`c-control ${modifier ? `c-control--${modifier}` : ""} ${props.type === "file" ? `c-control--file` : ""} ${icon ? `c-control--icon` : ""}`}>
-      <div className="c-control__label">
-        { label }
-      </div>
+      {
+        label
+        ? <div className="c-control__label">
+            { label }
+          </div>
+        : null
+      }
       <div className="c-control__input-wrap">
         { replacement }
         <Tag

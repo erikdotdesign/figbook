@@ -12,6 +12,13 @@ import SwatchControls from './SwatchControls';
 import PollControls from './PollControls';
 import ImageControls from './ImageControls';
 
+import { lightThemeColors } from "../widget-src/style";
+
+const defaultColor1 = lightThemeColors.blue;
+const defaultColor2 = lightThemeColors.purple;
+const defaultGradient1 = [lightThemeColors.blue, lightThemeColors.purple];
+const defaultGradient2 = [lightThemeColors.purple, lightThemeColors.red]; 
+
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [share, setShare] = useState("poll");
@@ -19,8 +26,8 @@ const App = () => {
     text: "",
     background: {
       type: "solid",
-      solid: "#29B6F6",
-      gradient: ["#29B6F6", "#0288D1"]
+      solid: defaultColor1,
+      gradient: defaultGradient1
     }
   });
   const [mood, setMood] = useState("🎨");
@@ -33,28 +40,31 @@ const App = () => {
   const [swatch, setSwatch] = useState({
     type: "solid",
     name: "",
-    solid: "#29B6F6",
-    gradient: ["#29B6F6", "#0288D1"]
+    solid: defaultColor1,
+    gradient: defaultGradient1
   });
   const [poll, setPoll] = useState({
     type: "text",
     title: "",
-    // options: {
-    //   a: {
-    //     text: "",
-    //     solid: "#29B6F6",
-    //     gradient: ["#ffffff", "#000000"]
-    //   },
-    //   b: {
-    //     text: "",
-    //     solid: "#0288D1",
-    //     gradient: ["#29B6F6", "#0288D1"]
-    //   }
-    // }
     options: {
-      text: { a: { value: "" }, b: { value: "" } },
-      color: { a: { name: "", value: "#29B6F6" }, b: { name: "", value: "#0288D1" }},
-      gradient: { a: {name: "", value: ["#ffffff", "#000000"]}, b: {name: "", value: ["#29B6F6", "#0288D1"]} }
+      a: {
+        text: "",
+        swatch: {
+          type: "solid",
+          name: "",
+          solid: defaultColor1,
+          gradient: defaultGradient1
+        }
+      },
+      b: {
+        text: "",
+        swatch: {
+          type: "solid",
+          name: "",
+          solid: defaultColor2,
+          gradient: defaultGradient2
+        }
+      }
     }
   });
   const [image, setImage] = useState({
@@ -96,25 +106,13 @@ const App = () => {
             : null
           }
           {
-            share === "swatch"
-            ? <Select
-                label="Swatch"
-                value={swatch.type}
-                onChange={(e) => setSwatch({...swatch, type: e.target.value})}>
-                <option value="solid">Solid</option>
-                <option value="gradient">Gradient</option>
-              </Select>
-            : null
-          }
-          {
             share === "poll"
             ? <Select
                 label="Options"
                 value={poll.type}
                 onChange={(e) => setPoll({...poll, type: e.target.value})}>
                 <option value="text">Text</option>
-                <option value="color">Color</option>
-                <option value="gradient">Gradient</option>
+                <option value="swatch">Swatch</option>
               </Select>
             : null
           }

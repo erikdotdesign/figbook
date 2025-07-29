@@ -7,7 +7,7 @@ const getAlphaText = (base: string, alpha: number) => {
   return chroma(base).alpha(alpha);
 }
 
-const lightThemeColors = {
+export const lightThemeColors = {
   primary: "#1E1E1E",
   gray: "#6E6E6E",
   bg: {
@@ -44,7 +44,7 @@ const lightThemeColors = {
   }
 }
 
-const darkThemeColors = {
+export const darkThemeColors = {
   primary: "#F7F7F7",
   secondary: "#B0B0B0",
   bg: {

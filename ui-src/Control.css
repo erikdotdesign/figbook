@@ -1,8 +1,13 @@
 .c-control-group {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   align-items: flex-end;
-  gap: 16px;
+  gap: 9px 8px;
+
+  .c-control-group {
+    width: 100%;
+  }
 
   .c-control {
     flex: 1;

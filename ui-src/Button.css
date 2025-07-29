@@ -33,7 +33,7 @@
   }
 
   &.c-button--primary {
-    color: var(--color-text-on-primary);
+    color: var(--color-text-base-on-primary);
     background: var(--color-primary);
     box-shadow: none;
 
