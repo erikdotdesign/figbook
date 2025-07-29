@@ -15,7 +15,7 @@ const UserAvatar = ({
 }: {
   style: ThemedStyle,
   user: User
-}) => {
+} & WidgetJSX.WidgetJSXAutoLayoutProps) => {
   return (
     <AutoLayout
       width={72}

@@ -1,19 +1,34 @@
-import { Post } from "../types";
+import { PhotoPost, Post } from "../types";
 import { getThemedStyle, ThemedStyle } from "./style";
 import NewPostCard from "./NewPostCard";
 import PostCard from "./PostCard";
 
 const { widget } = figma;
-const { AutoLayout, useSyncedState, useSyncedMap, useEffect } = widget;
+const { AutoLayout, useSyncedState, useSyncedMap, useEffect, Image } = widget;
 
 const Widget = () => {
   const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("light"));
   const postsMap = useSyncedMap<Post>("posts");
+  const imageMap = useSyncedMap<any>("imageMap");
 
-  const handleUIMessages = (msg: any) => {
+  const handleUIMessages = async (msg: any) => {
     if (msg.type === "new-post") {
       const post: Post = msg.payload;
-      postsMap.set(post.id, post);
+      if (post.type === "photo") {
+        const base64 = (post as PhotoPost).photo.url.split(',')[1];
+        const data = figma.base64Decode(base64);
+        const image = figma.createImage(data);
+        imageMap.set(post.id, image.hash);
+        postsMap.set(post.id, {
+          ...post,
+          photo: {
+            ...(post as PhotoPost).photo,
+            url: post.id
+          }
+        });
+      } else {
+        postsMap.set(post.id, post);
+      }
     }
   };
 
@@ -31,7 +46,9 @@ const Widget = () => {
             <PostCard
               key={post.id}
               style={style}
-              post={post} />
+              post={post}
+              postsMap={postsMap}
+              imageMap={imageMap} />
           ))
         : null
       }

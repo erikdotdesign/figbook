@@ -44,7 +44,7 @@ const PostCardHeader = ({
           fontWeight={style.fontWeight.medium}
           fontSize={style.fontSize.medium}
           lineHeight={style.lineHeight.medium}
-          fill={style.color.text.light}>
+          fill={style.color.text.lighter}>
           { post.timestamp }
         </Text>
       </AutoLayout>

@@ -2,20 +2,38 @@ import { Post } from "../types";
 import { ThemedStyle } from "./style";
 import Card from "./Card";
 import PostCardHeader from "./PostCardHeader";
+import ReactionBar from "./ReactionBar";
+import PostReactions from "./PostReactions";
+import PostDetails from "./PostDetails";
 
 const { widget } = figma;
 const { AutoLayout, Text } = widget;
 
 const PostCard = ({
   style,
-  post
+  post,
+  postsMap,
+  imageMap
 }: {
   style: ThemedStyle;
-  post: Post
+  post: Post;
+  postsMap: any;
+  imageMap: any;
 }) => {
   return (
     <Card style={style}>
       <PostCardHeader
+        style={style}
+        post={post} />
+      <PostDetails
+        style={style}
+        post={post}
+        imageMap={imageMap} />
+      <ReactionBar
+        style={style}
+        post={post}
+        postsMap={postsMap} />
+      <PostReactions
         style={style}
         post={post} />
     </Card>
