@@ -1,16 +1,17 @@
+import { Post, PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType } from "../types";
 import React, { useEffect, useState, useRef } from 'react';
-import { formatToYYYYMMDD, formatToHHMM } from './helpers';
+import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost } from './helpers';
 import './App.css';
-import ShareControl from './ShareControl';
+import PostTypeSelector from './PostTypeSelector';
 import Control from './Control';
 import Button from './Button';
 import Select from './Select';
-import MoodControls from './MoodControls';
-import PostControls from './PostControls';
+import StatusControls from './StatusControls';
+import ShoutControls from './ShoutControls';
 import EventControls from './EventControls';
 import SwatchControls from './SwatchControls';
 import PollControls from './PollControls';
-import ImageControls from './ImageControls';
+import PhotoControls from './PhotoControls';
 
 import { lightThemeColors } from "../widget-src/style";
 
@@ -21,8 +22,9 @@ const defaultGradient2 = [lightThemeColors.purple, lightThemeColors.red];
 
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [share, setShare] = useState("poll");
-  const [post, setPost] = useState({
+  const [postId, setPostId] = useState<string>(uuidv4());
+  const [postType, setPostType] = useState<PostType>("poll");
+  const [shout, setShout] = useState<Shout>({
     text: "",
     background: {
       type: "solid",
@@ -30,20 +32,20 @@ const App = () => {
       gradient: defaultGradient1
     }
   });
-  const [mood, setMood] = useState("🎨");
-  const [event, setEvent] = useState({
+  const [status, setStatus] = useState<Status>("🎨");
+  const [event, setEvent] = useState<Event>({
     date: formatToYYYYMMDD(Date.now()),
     time: formatToHHMM(Date.now()),
     name: "",
     location: ""
   });
-  const [swatch, setSwatch] = useState({
+  const [swatch, setSwatch] = useState<Swatch>({
     type: "solid",
     name: "",
     solid: defaultColor1,
     gradient: defaultGradient1
   });
-  const [poll, setPoll] = useState({
+  const [poll, setPoll] = useState<Poll>({
     type: "text",
     title: "",
     options: {
@@ -67,8 +69,8 @@ const App = () => {
       }
     }
   });
-  const [image, setImage] = useState({
-    name: "Add image",
+  const [photo, setPhoto] = useState<Photo>({
+    name: "Add photo",
     url: ""
   });
 
@@ -78,11 +80,27 @@ const App = () => {
 
     // Preview in UI
     const reader = new FileReader();
-    reader.onload = () => setImage({name: file.name, url: reader.result as string});
+    reader.onload = () => setPhoto({name: file.name, url: reader.result as string});
     reader.readAsDataURL(file);
     // Send to plugin
     // const bytes = new Uint8Array(await file.arrayBuffer());
     // parent.postMessage({ pluginMessage: { type: 'upload-image', bytes } }, '*');
+  };
+
+  const handleSharePost = () => {
+    const postDetails = {
+      shout,
+      status,
+      photo,
+      event,
+      poll,
+      swatch
+    };
+    const post = buildPost(postType, postId, postDetails[postType]);
+    parent.postMessage?.({ pluginMessage: {
+      type: 'new-post',
+      payload: post
+    } }, '*');
   };
 
   return (
@@ -92,60 +110,61 @@ const App = () => {
           figbook
         </div>
         <div className="c-control-group">
-          <ShareControl
-            value={share}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setShare(e.target.value)} />
+          <PostTypeSelector
+            value={postType}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPostType(e.target.value as PostType)} />
           {
-            share === "mood"
+            postType === "status"
             ? <Control
                 icon
                 modifier="emoji"
                 disabled={true}
                 as="input"
-                value={mood} />
+                value={status} />
             : null
           }
           {
-            share === "poll"
+            postType === "poll"
             ? <Select
                 label="Options"
                 value={poll.type}
-                onChange={(e) => setPoll({...poll, type: e.target.value})}>
+                onChange={(e) => setPoll({...poll, type: e.target.value as PollType})}>
                 <option value="text">Text</option>
                 <option value="swatch">Swatch</option>
               </Select>
             : null
           }
         </div>
-        <PostControls
-          share={share}
-          post={post}
-          setPost={setPost} />
-        <MoodControls
-          share={share}
-          setMood={setMood} />
+        <ShoutControls
+          postType={postType}
+          shout={shout}
+          setShout={setShout} />
+        <StatusControls
+          postType={postType}
+          setStatus={setStatus} />
         <EventControls
-          share={share}
+          postType={postType}
           event={event}
           setEvent={setEvent} />
         <SwatchControls
-          share={share}
+          postType={postType}
           swatch={swatch}
           setSwatch={setSwatch} />
         <PollControls
-          share={share}
+          postType={postType}
           poll={poll}
           setPoll={setPoll} />
-        <ImageControls
-          share={share}
+        <PhotoControls
+          postType={postType}
           inputRef={fileInputRef}
           handleFileChange={handleFileChange}
-          image={image}
-          setImage={setImage}/>
+          photo={photo}
+          setPhoto={setPhoto}/>
       </div>
       <div className="c-app__footer">
         <Button
-          type="primary">
+          type="primary"
+          onClick={handleSharePost}>
           Share
         </Button>
       </div>

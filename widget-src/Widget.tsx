@@ -1,34 +1,29 @@
+import { getThemedStyle, ThemedStyle } from "./style";
+import NewPostCard from "./NewPostCard";
+
 const { widget } = figma;
-const { AutoLayout, Text } = widget;
+const { useWidgetNodeId, useSyncedState, useEffect } = widget;
 
 const Widget = () => {
+  const widgetId = useWidgetNodeId();
+  const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("light"));
+
+  const handleUIMessages = (msg: any) => {
+    if (msg.type === 'new-post') {
+      console.log(msg.payload);
+    }
+  }
+
+  useEffect(() => {
+    figma.ui.on("message", handleUIMessages);
+
+    return function cleanup() {
+      figma.ui.off("message", handleUIMessages);
+    };
+  });
+
   return (
-    <AutoLayout
-      direction="horizontal"
-      horizontalAlignItems="center"
-      verticalAlignItems="center"
-      height="hug-contents"
-      padding={8}
-      fill="#FFFFFF"
-      cornerRadius={8}
-      spacing={12}
-      onClick={async () => {
-        await new Promise((resolve) => {
-          figma.showUI(__html__, {width: 350, height: 520, themeColors: true})
-          figma.ui.on('message', (msg) => {
-            if (msg === 'hello') {
-              figma.notify(`Hello Widgets`)
-            }
-            if (msg === 'close') {
-              figma.closePlugin()
-            }
-          })
-        })
-      }}>
-      <Text fontSize={32} horizontalAlignText="center">
-        Click Me
-      </Text>
-    </AutoLayout>
+    <NewPostCard style={style} />
   )
 }
 

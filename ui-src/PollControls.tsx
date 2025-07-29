@@ -1,19 +1,20 @@
+import { PostType, Poll, PollOption, PollOptions } from '../types';
 import React from 'react';
 import ColorControl from './ColorControl';
 import Control from './Control';
 import Select from './Select';
 
 const PollControls = ({
-  share,
+  postType,
   poll,
   setPoll
 }: {
-  share: string;
-  poll: any;
-  setPoll: (poll: any) => void;
+  postType: PostType;
+  poll: Poll;
+  setPoll: (poll: Poll) => void;
 }) => {
   return (
-    share === "poll"
+    postType === "poll"
     ? <>
         <Control
           as="input"
@@ -25,7 +26,7 @@ const PollControls = ({
           {
             Object.keys(poll.options).map((ab) => {
               const displayOption = ab.toUpperCase();
-              const option = poll.options[ab];
+              const option = poll.options[ab as keyof PollOptions];
               if (poll.type === "text") {
                 return (
                   <Control

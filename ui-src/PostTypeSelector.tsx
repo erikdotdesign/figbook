@@ -2,18 +2,18 @@ import React from 'react';
 // import Control from './Control';
 import Select from './Select';
 
-const ShareControl = ({
+const PostTypeSelector = ({
   ...props
 }) => {
-  const controlOptions = [{
-    label: "Post",
-    value: "post"
+  const options = [{
+    label: "Shout",
+    value: "shout"
   },{
-    label: "Mood",
-    value: "mood"
+    label: "Status",
+    value: "status"
   },{
-    label: "Image",
-    value: "image"
+    label: "Photo",
+    value: "photo"
   },{
     label: "Event",
     value: "event"
@@ -28,9 +28,9 @@ const ShareControl = ({
   return (
     <Select
       { ...props }
-      label="Share">
+      label="Post">
       {
-        controlOptions.map((opt) => (
+        options.map((opt) => (
           <option
             key={opt.value}
             value={opt.value}>
@@ -42,4 +42,4 @@ const ShareControl = ({
   )
 }
 
-export default ShareControl;
+export default PostTypeSelector;

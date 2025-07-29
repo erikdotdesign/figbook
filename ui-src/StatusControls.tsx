@@ -1,36 +1,37 @@
+import { PostType, Status } from '../types';
 import React, { useEffect } from 'react';
 import EmojiPicker from '@emoji-mart/react';
 import customStyles from "./EmojiPicker.css?inline";
 
-const MoodControls = ({
-  share,
-  setMood
+const StatusControls = ({
+  postType,
+  setStatus
 }: {
-  share: string;
-  setMood: (mood: string) => void;
+  postType: PostType;
+  setStatus: (status: Status) => void;
 }) => {
 
   useEffect(() => {
-    if (share === "mood") {
+    if (postType === "status") {
       const emojiPicker = document.querySelector('em-emoji-picker');
       const shadow = emojiPicker?.shadowRoot;
       const style = document.createElement('style');
       style.textContent = customStyles;
       shadow?.appendChild(style);
     }
-  }, [share]);
+  }, [postType]);
 
   return (
-    share === "mood"
+    postType === "status"
     ? <EmojiPicker
         skinTonePosition="none"
         previewPosition="none"
         navPosition="none"
         dynamicWidth={true}
         icons="outline"
-        onEmojiSelect={(e: any) => setMood(e.native)} />
+        onEmojiSelect={(e: any) => setStatus(e.native)} />
     : null
   )
 }
 
-export default MoodControls;
+export default StatusControls;

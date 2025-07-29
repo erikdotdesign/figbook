@@ -1,19 +1,20 @@
+import { PostType, Swatch, SwatchType } from '../types';
 import React from 'react';
 import ColorControl from './ColorControl';
 import Control from './Control';
 import Select from './Select';
 
 const SwatchControls = ({
-  share,
+  postType,
   swatch,
   setSwatch
 }: {
-  share: string;
-  swatch: any;
-  setSwatch: (swatch: any) => void;
+  postType: PostType;
+  swatch: Swatch;
+  setSwatch: (swatch: Swatch) => void;
 }) => {
   return (
-    share === "swatch"
+    postType === "swatch"
     ? <div className="c-control-group">
         <Control
           as="input"
@@ -21,11 +22,17 @@ const SwatchControls = ({
           label="Swatch"
           placeholder="Name of the swatch..."
           value={swatch.name}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, name: e.target.value})} />
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({
+            ...swatch, 
+            name: e.target.value
+          })} />
         <div className="c-control-group">
           <Select
             value={swatch.type}
-            onChange={(e) => setSwatch({...swatch, type: e.target.value})}>
+            onChange={(e) => setSwatch({
+              ...swatch, 
+              type: e.target.value as SwatchType
+            })}>
             <option value="solid">Solid</option>
             <option value="gradient">Gradient</option>
           </Select>
@@ -34,7 +41,10 @@ const SwatchControls = ({
             ? <ColorControl
                 small
                 value={swatch.solid}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({...swatch, solid: e.target.value})} />
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSwatch({
+                  ...swatch, 
+                  solid: e.target.value
+                })} />
             : swatch.gradient.map((color: string, colorIndex: number) => (
                 <ColorControl
                   small

@@ -91,8 +91,8 @@ export const getThemedStyle = (theme: "light" | "dark") => ({
     xLarge: 56
   },
   padding: {
-    small: 12,
-    shmedium: 16,
+    small: 16,
+    shmedium: 24,
     medium: 32,
     large: 56,
     xLarge: 64
@@ -119,7 +119,11 @@ export const getThemedStyle = (theme: "light" | "dark") => ({
   cornerRadius: {
     small: 8,
     medium: 16,
-    large: 32
+    large: 32,
+    xLarge: 64
+  },
+  strokeWidth: {
+    medium: 2
   }
 });
 
