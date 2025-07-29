@@ -21,6 +21,15 @@
   display: none;
 }
 
+#nav button[aria-selected] {
+  color: var(--color-primary);
+}
+
+#nav .bar {
+  height: 1px;
+  background-color: var(--color-primary);
+}
+
 .search .loupe {
   left: 13px;
 
@@ -50,6 +59,7 @@
   border: none;
   border-radius: var(--border-radius);
   padding: 12px 40px 12px 40px;
+  border-radius: 0;
 
   &:focus {
     background: var(--color-bg-z1);

@@ -4,6 +4,19 @@ export type SwatchGradient = string[];
 
 export type SwatchType = "solid" | "gradient";
 
+export type ReactionType = "like" | "love" | "laugh" | "wow" | "sad" | "angry";
+
+export type User = {
+  id: string;
+  name: string;
+  photo: string | null;
+};
+
+export type Reaction = {
+  type: ReactionType;
+  user: User;
+};
+
 export type Swatch = {
   type: SwatchType;
   name: string;
@@ -32,6 +45,7 @@ export type Event = {
   time: string;
   name: string;
   location: string;
+  rsvps: User[];
 };
 
 export type PollType = "text" | "swatch";
@@ -55,6 +69,9 @@ export type Poll = {
 export type PostBase = {
   type: PostType;
   id: string;
+  user: User;
+  timestamp: number;
+  reactions: Reaction[];
 };
 
 export type ShoutPost = PostBase & {

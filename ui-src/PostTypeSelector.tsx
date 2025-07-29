@@ -18,7 +18,7 @@ const PostTypeSelector = ({
     label: "Event",
     value: "event"
   },{
-    label: "A/B Poll",
+    label: "Poll",
     value: "poll"
   },{
     label: "Swatch",

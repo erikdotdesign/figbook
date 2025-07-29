@@ -16,10 +16,23 @@ const NewPostCard = ({
     <Card style={style}>
       <Logo style={style} />
       <Button
+        primary
         style={style}
         onClick={async () => {
           await new Promise((resolve) => {
-            figma.showUI(__html__, {width: 350, height: 520, themeColors: true})
+            figma.showUI(__html__, {width: 350, height: 564, themeColors: true});
+            // Get current user info
+            const user = figma.currentUser;
+            if (user) {
+              figma.ui.postMessage({
+                type: "set-user-info",
+                payload: {
+                  name: user.name,
+                  photo: user.photoUrl,
+                  id: user.id
+                }
+              });
+            }
           })
         }}>
         Share something

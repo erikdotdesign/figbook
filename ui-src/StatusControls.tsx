@@ -26,7 +26,6 @@ const StatusControls = ({
     ? <EmojiPicker
         skinTonePosition="none"
         previewPosition="none"
-        navPosition="none"
         dynamicWidth={true}
         icons="outline"
         onEmojiSelect={(e: any) => setStatus(e.native)} />

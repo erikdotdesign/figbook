@@ -1,4 +1,4 @@
-import { Post, PostType, PostMap } from "../types";
+import { Post, PostType, PostMap, Reaction, User } from "../types";
 
 export const formatToYYYYMMDD = (timestamp: number) => {
   const date = new Date(timestamp);
@@ -33,10 +33,27 @@ export const uuidv4 = () => {
   return `${hex[0]}${hex[1]}${hex[2]}${hex[3]}-${hex[4]}${hex[5]}-${hex[6]}${hex[7]}-${hex[8]}${hex[9]}-${hex[10]}${hex[11]}${hex[12]}${hex[13]}${hex[14]}${hex[15]}`;
 }
 
-export const buildPost = <T extends PostType>(type: T, id: string, detail: PostMap[T]): Post => {
+export const buildPost = <T extends PostType>({
+  type,
+  id,
+  timestamp,
+  user,
+  reactions,
+  details
+}: {
+  type: T;
+  id: string;
+  timestamp: number;
+  user: User;
+  reactions: Reaction[];
+  details: PostMap[T];
+}): Post => {
   return {
     id,
     type,
-    [type]: detail
+    timestamp,
+    user,
+    reactions,
+    [type]: details
   } as Post;
 }

@@ -1,4 +1,4 @@
-import { Post, PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType } from "../types";
+import { Post, PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType, User } from "../types";
 import React, { useEffect, useState, useRef } from 'react';
 import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost } from './helpers';
 import './App.css';
@@ -22,8 +22,12 @@ const defaultGradient2 = [lightThemeColors.purple, lightThemeColors.red];
 
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [postId, setPostId] = useState<string>(uuidv4());
-  const [postType, setPostType] = useState<PostType>("poll");
+  const [postType, setPostType] = useState<PostType>("shout");
+  const [postUser, setPostUser] = useState<User>({
+    name: "User",
+    photo: null,
+    id: uuidv4()
+  });
   const [shout, setShout] = useState<Shout>({
     text: "",
     background: {
@@ -37,7 +41,8 @@ const App = () => {
     date: formatToYYYYMMDD(Date.now()),
     time: formatToHHMM(Date.now()),
     name: "",
-    location: ""
+    location: "",
+    rsvps: []
   });
   const [swatch, setSwatch] = useState<Swatch>({
     type: "solid",
@@ -96,12 +101,28 @@ const App = () => {
       poll,
       swatch
     };
-    const post = buildPost(postType, postId, postDetails[postType]);
+    const post = buildPost({
+      type: postType, 
+      id: uuidv4(), 
+      timestamp: Date.now(), 
+      user: postUser, 
+      reactions: [], 
+      details: postDetails[postType]
+    });
     parent.postMessage?.({ pluginMessage: {
       type: 'new-post',
       payload: post
     } }, '*');
   };
+
+  useEffect(() => {
+    window.onmessage = (event) => {
+      const { type, payload } = event.data.pluginMessage;
+      if (type === "set-user-info") {
+        setPostUser(payload);
+      }
+    };
+  }, []);
 
   return (
     <main className="c-app">

@@ -4,7 +4,7 @@ const lightTextBase = "#000000";
 const darkTextBase = "#ffffff";
 
 const getAlphaText = (base: string, alpha: number) => {
-  return chroma(base).alpha(alpha);
+  return chroma(base).alpha(alpha).hex();
 }
 
 export const lightThemeColors = {
@@ -84,8 +84,8 @@ export const darkThemeColors = {
 export const getThemedStyle = (theme: "light" | "dark") => ({
   color: theme === "light" ? lightThemeColors : darkThemeColors,
   spacing: {
-    small: 8,
-    shmedium: 12,
+    small: 12,
+    shmedium: 16,
     medium: 24,
     large: 32,
     xLarge: 56
@@ -111,8 +111,9 @@ export const getThemedStyle = (theme: "light" | "dark") => ({
     medium: 32,
     large: 48
   },
-  fontWeight: <Record<"normal" | "semiBold" | "bold", WidgetJSX.FontWeightNumerical>> {
+  fontWeight: <Record<"normal" | "medium" | "semiBold" | "bold", WidgetJSX.FontWeightNumerical>> {
     normal: 400,
+    medium: 500,
     semiBold: 600,
     bold: 700
   },
