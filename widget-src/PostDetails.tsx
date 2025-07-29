@@ -1,14 +1,10 @@
-import { PhotoPost, Post, ShoutPost } from "../types";
+import { PhotoPost, Post, ShoutPost, SwatchPost } from "../types";
 import { ThemedStyle } from "./style";
-import Card from "./Card";
-import PostCardHeader from "./PostCardHeader";
-import ReactionBar from "./ReactionBar";
-import PostReactions from "./PostReactions";
 import PostShout from "./PostShout";
 import PostPhoto from "./PostPhoto";
+import PostSwatch from "./PostSwatch";
 
 const { widget } = figma;
-const { AutoLayout, Text } = widget;
 
 const PostDetails = ({
   style,
@@ -32,6 +28,12 @@ const PostDetails = ({
           style={style}
           photo={(post as PhotoPost).photo}
           imageMap={imageMap} />
+      )
+    case "swatch":
+      return (
+        <PostSwatch
+          style={style}
+          swatch={(post as SwatchPost).swatch} />
       )
   }
 }

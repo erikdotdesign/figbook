@@ -1,3 +1,5 @@
+export type ThemeType = "light" | "dark";
+
 export type PostType = "shout" | "status" | "photo" | "event" | "poll" | "swatch";
 
 export type SwatchGradient = string[];

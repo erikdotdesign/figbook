@@ -82,8 +82,10 @@ export const darkThemeColors = {
 }
 
 export const getThemedStyle = (theme: "light" | "dark") => ({
+  theme: theme,
   color: theme === "light" ? lightThemeColors : darkThemeColors,
   spacing: {
+    xSmall: 8,
     small: 12,
     shmedium: 16,
     medium: 24,

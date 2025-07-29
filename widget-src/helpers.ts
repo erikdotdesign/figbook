@@ -1,5 +1,5 @@
 import chroma from "chroma-js";
-import { ReactionType, SwatchGradient } from "../types";
+import { ReactionType, Swatch, SwatchGradient, ThemeType } from "../types";
 
 export const hexToRgb = (hex: string): RGB => {
   const [r, g, b] = chroma(hex).rgb(); // 0–255
@@ -29,7 +29,7 @@ export const getFigmaGradient = (gradient: SwatchGradient): any => ({
   gradientHandlePositions: [
     { x: 0, y: 0 },
     { x: 1, y: 1 },
-    { x: 0, y: -0.5 }
+    { x: 0.5, y: -0.5 }
   ],
   gradientStops: gradient.map((color, index) => ({
     position: index, color: { ...hexToRgb(color), a: 1 }
@@ -62,4 +62,15 @@ export const getReadableTextColor = (
     console.warn("Invalid background color passed:", background);
     return "#000";
   }
-}
+};
+
+export const getBackgroundSwatch = (theme: ThemeType, swatch: Swatch): Swatch => {
+  const updateColor = (color: string) => {
+    return chroma(color).set("hsl.l", theme === "light" ? 0.95 : 0.12).hex()
+  };
+  return {
+    ...swatch,
+    solid: updateColor(swatch.solid),
+    gradient: swatch.gradient.map((color) => updateColor(color))
+  }
+};
