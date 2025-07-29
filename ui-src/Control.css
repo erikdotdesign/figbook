@@ -60,7 +60,7 @@
   display: block;
   font-family: var(--font-family);
   background: var(--color-bg-z1);
-  box-shadow: var(--border-z1);
+  box-shadow: 0 0 0 1px inset var(--color-border-z1);
   line-height: 16px;
   font-size: 12px;
   width: 100%;
@@ -81,11 +81,11 @@
   }
 
   &:hover {
-    box-shadow: var(--border-z2);
+    box-shadow: 0 0 0 1px inset var(--color-border-z2);
   }
 
   &:focus {
-    box-shadow: var(--border-input-focus);
+    box-shadow: 0 0 0 1px inset var(--color-primary);
   }
 
   &:is(select) {

@@ -1,0 +1,126 @@
+import chroma from "chroma-js";
+
+const lightTextBase = "#000000";
+const darkTextBase = "#ffffff";
+
+const getAlphaText = (base: string, alpha: number) => {
+  return chroma(base).alpha(alpha);
+}
+
+const lightThemeColors = {
+  primary: "#1E1E1E",
+  gray: "#6E6E6E",
+  bg: {
+    z0: "#ffffff",
+    z1: "#F7F7F7",
+    z2: "#EFEFEF",
+    z3: "#E6E6E6"
+  },
+  border: {
+    z0: "#EBEBEB",
+    z1: "#E3E3E3",
+    z2: "#DCDCDC",
+    z3: "#D4D4D4"
+  },
+  blue: "#0288D1",
+  green: "#2E7D32",
+  yellow: "#ED6C02",
+  red: "#D32F2F",
+  purple: "#8E24AA",
+  hover: {
+    primary: "#121212",
+    gray: "#5A5A5A",
+    blue: "#026FA8",
+    green: "#256628",
+    yellow: "#C65A02",
+    red: "#AB2727",
+    purple: "#691B7E"
+  },
+  text: {
+    base: lightTextBase,
+    light: getAlphaText(lightTextBase, 0.75),
+    lighter: getAlphaText(lightTextBase, 0.5),
+    baseOnPrimary: darkTextBase
+  }
+}
+
+const darkThemeColors = {
+  primary: "#F7F7F7",
+  secondary: "#B0B0B0",
+  bg: {
+    z0: "#121212",
+    z1: "#1E1E1E",
+    z2: "#2A2A2A",
+    z3: "#363636"
+  },
+  border: {
+    z0: "#252525",
+    z1: "#303030",
+    z2: "#3B3B3B",
+    z3: "#464646"
+  },
+  blue: "#29B6F6",
+  green: "#66BB6A",
+  yellow: "#FFB74D",
+  red: "#EF5350",
+  purple: "#BA68C8",
+  hover: {
+    primary: "#ffffff",
+    gray: "#C2C2C2",
+    blue: "#4FC3F7",
+    green: "#81C784",
+    yellow: "#FFCC80",
+    red: "#E57373",
+    purple: "#CC8FD6"
+  },
+  text: {
+    base: darkTextBase,
+    light: getAlphaText(darkTextBase, 0.75),
+    lighter: getAlphaText(darkTextBase, 0.5),
+    baseOnPrimary: lightTextBase
+  }
+}
+
+export const getThemedStyle = (theme: "light" | "dark") => ({
+  color: theme === "light" ? lightThemeColors : darkThemeColors,
+  spacing: {
+    small: 8,
+    shmedium: 12,
+    medium: 24,
+    large: 32,
+    xLarge: 56
+  },
+  padding: {
+    small: 12,
+    shmedium: 16,
+    medium: 32,
+    large: 56,
+    xLarge: 64
+  },
+  fontFamily: {
+    sansSerif: "Inter",
+    mono: "IBM Plex Mono"
+  },
+  fontSize: {
+    small: 16,
+    medium: 24,
+    large: 32,
+  },
+  lineHeight: {
+    small: 24,
+    medium: 32,
+    large: 48
+  },
+  fontWeight: <Record<"normal" | "semiBold" | "bold", WidgetJSX.FontWeightNumerical>> {
+    normal: 400,
+    semiBold: 600,
+    bold: 700
+  },
+  cornerRadius: {
+    small: 8,
+    medium: 16,
+    large: 32
+  }
+});
+
+export type ThemedStyle = ReturnType<typeof getThemedStyle>;

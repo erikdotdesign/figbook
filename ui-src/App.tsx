@@ -39,6 +39,18 @@ const App = () => {
   const [poll, setPoll] = useState({
     type: "text",
     title: "",
+    // options: {
+    //   a: {
+    //     text: "",
+    //     solid: "#29B6F6",
+    //     gradient: ["#ffffff", "#000000"]
+    //   },
+    //   b: {
+    //     text: "",
+    //     solid: "#0288D1",
+    //     gradient: ["#29B6F6", "#0288D1"]
+    //   }
+    // }
     options: {
       text: { a: { value: "" }, b: { value: "" } },
       color: { a: { name: "", value: "#29B6F6" }, b: { name: "", value: "#0288D1" }},

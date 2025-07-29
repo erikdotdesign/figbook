@@ -1,6 +1,15 @@
+:root {
+  --font-family: "Inter", sans-serif;
+  --font-family-mono: "IBM Plex Mono", monospace;
+  --border-radius: 8px;
+  --control-addon-size: 40px;
+}
+
 .figma-light {
   --color-primary: #1E1E1E;
   --color-primary-hover: #121212;
+  --color-gray: #6E6E6E;
+  --color-gray-hover: #5A5A5A;
   --color-bg-z0: #ffffff;
   --color-bg-z1: #F7F7F7;
   --color-bg-z2: #EFEFEF;
@@ -9,25 +18,27 @@
   --color-border-z1: #E3E3E3;
   --color-border-z2: #DCDCDC;
   --color-border-z3: #D4D4D4;
+  --color-blue: #0288D1;
+  --color-blue-hover: #026FA8;
   --color-green: #2E7D32;
   --color-green-hover: #256628;
   --color-yellow: #ED6C02;
   --color-yellow-hover: #C65A02;
   --color-red: #D32F2F;
   --color-red-hover: #AB2727;
-  --color-blue: #0288D1;
-  --color-blue-hover: #026FA8;
-  --color-gray: #6E6E6E;
-  --color-gray-hover: #5A5A5A;
+  --color-purple: #8E24AA;
+  --color-purple-hover: #691B7E;
   --color-text-base: #000000;
-  --color-text-light: rgba(var(--color-text-base, 0.75));
-  --color-text-lighter: rgba(var(--color-text-base, 0.5));
-  --color-text-on-primary: #FFFFFF;
+  --color-text-light: color-mix(in srgb, var(--color-text-base) 75%, transparent);
+  --color-text-lighter: color-mix(in srgb, var(--color-text-base) 50%, transparent);
+  --color-text-base-on-primary: #FFFFFF;
 }
 
 .figma-dark {
   --color-primary: #F7F7F7;
   --color-primary-hover: #ffffff;
+  --color-gray: #B0B0B0;
+  --color-gray-hover: #C2C2C2;
   --color-bg-z0: #121212;
   --color-bg-z1: #1E1E1E;
   --color-bg-z2: #2A2A2A;
@@ -36,33 +47,20 @@
   --color-border-z1: #303030;
   --color-border-z2: #3B3B3B;
   --color-border-z3: #464646;
+  --color-blue: #29B6F6;
+  --color-blue-hover: #4FC3F7;
   --color-green: #66BB6A;
   --color-green-hover: #81C784;
   --color-yellow: #FFB74D;
   --color-yellow-hover: #FFCC80;
   --color-red: #EF5350;
   --color-red-hover: #E57373;
-  --color-blue: #29B6F6;
-  --color-blue-hover: #4FC3F7;
-  --color-gray: #B0B0B0;
-  --color-gray-hover: #C2C2C2;
+  --color-purple: #BA68C8;
+  --color-purple-hover: #CC8FD6;
   --color-text-base: #ffffff;
-  --color-text-on-primary: #000000;
-}
-
-:root {
-  --font-family: "Inter", sans-serif;
-  --font-family-mono: "IBM Plex Mono", monospace;
-  --border-radius: 8px;
-  --border-base: 0 0 0 1px inset;
-  --border-input-focus: var(--border-base) var(--color-primary);
-  --border-z0: var(--border-base) var(--color-border-z0);
-  --border-z1: var(--border-base) var(--color-border-z1);
-  --border-z2: var(--border-base) var(--color-border-z2);
-  --border-z3: var(--border-base) var(--color-border-z3);
   --color-text-light: color-mix(in srgb, var(--color-text-base) 75%, transparent);
   --color-text-lighter: color-mix(in srgb, var(--color-text-base) 50%, transparent);
-  --control-addon-size: 40px;
+  --color-text-base-on-primary: #000000;
 }
 
 .c-app {
