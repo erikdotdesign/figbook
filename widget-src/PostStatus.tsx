@@ -1,5 +1,3 @@
-import { getFigmaGradient, getBackgroundColor } from "./helpers";
-import { Swatch } from "../types";
 import { ThemedStyle } from "./style";
 
 const { widget } = figma;
@@ -12,8 +10,6 @@ const PostStatus = ({
   style: ThemedStyle;
   status: string;
 }) => {
-  const backgroundGradient = getBackgroundColor(style.theme, [style.color.yellow, style.color.red]);
-  const gradientPaint = getFigmaGradient(backgroundGradient);
   return (
     <AutoLayout
       overflow="hidden"
@@ -21,7 +17,6 @@ const PostStatus = ({
       width="fill-parent"
       height="hug-contents"
       cornerRadius={style.cornerRadius.large}
-      // fill={gradientPaint}
       stroke={style.color.border.glass}
       strokeWidth={style.strokeWidth.medium}>
       <AutoLayout
