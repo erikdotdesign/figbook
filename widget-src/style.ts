@@ -36,7 +36,8 @@ export const lightThemeColors = {
     green: "#256628",
     yellow: "#C65A02",
     red: "#AB2727",
-    purple: "#691B7E"
+    purple: "#691B7E",
+    glass: getTranslucentColor("#000000", 0.2)
   },
   text: {
     base: lightTextBase,
@@ -75,7 +76,8 @@ export const darkThemeColors = {
     green: "#81C784",
     yellow: "#FFCC80",
     red: "#E57373",
-    purple: "#CC8FD6"
+    purple: "#CC8FD6",
+    glass: getTranslucentColor("#ffffff", 0.2)
   },
   text: {
     base: darkTextBase,

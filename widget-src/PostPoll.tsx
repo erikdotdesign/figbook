@@ -127,7 +127,10 @@ const PostPoll = ({
                 strokeWidth={style.strokeWidth.medium}
                 stroke={style.color.border.glass}
                 cornerRadius={style.cornerRadius.medium}
-                onClick={() => handleVote(ab as "a" | "b")}>
+                onClick={() => handleVote(ab as "a" | "b")}
+                hoverStyle={{
+                  stroke: style.color.hover.glass
+                }}>
                 {
                   isSwatchPoll
                   ? <AutoLayout
