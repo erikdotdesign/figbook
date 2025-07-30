@@ -4,11 +4,10 @@ import { ThemedStyle } from "./style";
 import PostIcon from "./PostIcon";
 import TextHeader from "./TextHeader";
 import TextSubheader from "./TextSubheader";
-import Button from "./Button";
 import UserAvatarGroup from "./UserAvatarGroup";
 
 const { widget } = figma;
-const { AutoLayout, SVG } = widget;
+const { AutoLayout } = widget;
 
 const PostPoll = ({
   style,

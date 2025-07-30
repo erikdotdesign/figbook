@@ -17,8 +17,8 @@ const Logo = ({
       <Text
         fontFamily={style.fontFamily.sansSerif}
         fontWeight={style.fontWeight.bold}
-        fontSize={style.fontSize.large}
-        lineHeight={style.lineHeight.large}
+        fontSize={48}
+        lineHeight={112}
         fill={style.color.primary}>
         figbook
       </Text>

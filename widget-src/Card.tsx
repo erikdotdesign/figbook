@@ -18,7 +18,12 @@ const Card = ({
       direction="vertical"
       horizontalAlignItems="center"
       verticalAlignItems="center"
-      padding={style.padding.medium}
+      padding={{
+        top: style.padding.medium,
+        left: style.padding.medium,
+        right: style.padding.medium,
+        bottom: style.padding.medium * 2
+      }}
       cornerRadius={style.cornerRadius.xLarge}
       fill={style.color.bg.z0}
       spacing={style.spacing.large}

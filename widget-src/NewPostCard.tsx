@@ -1,42 +1,80 @@
 import { ThemedStyle } from "./style";
+import { getBackgroundColor, getFigmaGradient } from "./helpers";
 
 import Card from "./Card";
 import Logo from "./Logo";
 import Button from "./Button";
 
 const { widget } = figma;
-const { AutoLayout, Text } = widget;
+const { AutoLayout } = widget;
 
 const NewPostCard = ({
   style
 }: {
   style: ThemedStyle
 }) => {
+  const backgroundGradient = getBackgroundColor(style.theme, [style.color.blue, style.color.purple]);
+  const backgroundPaint = getFigmaGradient(backgroundGradient);
+
   return (
     <Card style={style}>
       <Logo style={style} />
-      <Button
-        primary
-        style={style}
-        onClick={async () => {
-          await new Promise((resolve) => {
-            figma.showUI(__html__, {width: 350, height: 564, themeColors: true});
-            // Get current user info
-            const user = figma.currentUser;
-            if (user) {
-              figma.ui.postMessage({
-                type: "set-user-info",
-                payload: {
-                  name: user.name,
-                  photo: user.photoUrl,
-                  id: user.id
-                }
-              });
-            }
-          })
+      <AutoLayout
+        width="fill-parent"
+        verticalAlignItems="center"
+        horizontalAlignItems="center"
+        height={400}
+        fill={backgroundPaint}
+        cornerRadius={style.cornerRadius.large}
+        stroke={style.color.border.glass}
+        strokeWidth={2}>
+        <Button
+          primary
+          style={style}
+          onClick={async () => {
+            await new Promise((resolve) => {
+              figma.showUI(__html__, {width: 350, height: 564, themeColors: true});
+              const user = figma.currentUser;
+              if (user) {
+                figma.ui.postMessage({
+                  type: "set-user-info",
+                  payload: {
+                    name: user.name,
+                    photo: user.photoUrl,
+                    id: user.id
+                  }
+                });
+              }
+            })
+          }}>
+          Share something
+        </Button>
+      </AutoLayout>
+      <AutoLayout
+        width="fill-parent"
+        height={104}
+        fill={backgroundPaint}
+        cornerRadius={100}
+        stroke={style.color.border.glass}
+        strokeWidth={2} />
+      <AutoLayout
+        width="fill-parent"
+        spacing={style.spacing.large}
+        padding={{
+          horizontal: style.padding.medium
         }}>
-        Share something
-      </Button>
+        {
+          Array(2).fill("").map(() => (
+            <AutoLayout
+              width={144}
+              height={72}
+              fill={backgroundPaint}
+              cornerRadius={100}
+              stroke={style.color.border.glass}
+              strokeWidth={2} />
+          ))
+        }
+      </AutoLayout>
     </Card>
   )
 }
