@@ -49,7 +49,7 @@ const Widget = () => {
             .sort((a, b) => {
               const postA = a[1];
               const postB = b[1];
-              return postA.timestamp - postB.timestamp; // oldest first
+              return postB.timestamp - postA.timestamp; // oldest first
             }).map(([id, post]) => (
             <PostCard
               key={post.id}
