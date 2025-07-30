@@ -29,26 +29,17 @@ export const getReadableTextColor = (
   let bgColor: string;
 
   if (Array.isArray(background)) {
-    try {
-      // Average all gradient stops
-      const avg = chroma.average(background, "rgb");
-      bgColor = avg.hex();
-    } catch (e) {
-      console.warn("Invalid gradient input:", background);
-      return "#000";
-    }
+    const avg = chroma.average(background, "rgb");
+    bgColor = avg.hex();
   } else {
     bgColor = background;
   }
 
-  try {
-    const contrastWithWhite = chroma.contrast(bgColor, "white");
-    const contrastWithBlack = chroma.contrast(bgColor, "black");
-    return contrastWithWhite >= contrastWithBlack ? "#fff" : "#000";
-  } catch (e) {
-    console.warn("Invalid background color passed:", background);
-    return "#000";
-  }
+  const contrastWhite = chroma.contrastAPCA("#fff", bgColor); // typically negative
+  const contrastBlack = chroma.contrastAPCA("#000", bgColor); // typically positive
+
+  // Choose the one with greater absolute contrast
+  return Math.abs(contrastWhite) > Math.abs(contrastBlack) ? "#fff" : "#000";
 };
 
 export const getBackgroundColor = (theme: ThemeType, color: string | string[]) => {
@@ -68,24 +59,74 @@ export const getBackgroundSwatch = (theme: ThemeType, swatch: Swatch): Swatch =>
   gradient: getBackgroundColor(theme, swatch.gradient)
 });
 
-// gradient paint typings are off
-export const getFigmaGradient = (gradient: SwatchGradient): any => ({
-  type: "gradient-linear",
-  gradientHandlePositions: [
-    { x: 0, y: 0 },
-    { x: 1, y: 1 },
-    { x: 0.5, y: -0.5 }
-  ],
-  gradientStops: gradient.map((color, index) => ({
-    position: index, color: { ...hexToRgb(color), a: 1 }
-  }))
-});
+export const getFigmaGradient = (
+  gradient: SwatchGradient,
+  gradientWidthPct = 1, // 0 < value ≤ 1
+  handleOverride: boolean = false
+): any => {
+  const visibleStops = gradient.map((color, index) => {
+    const t = index / (gradient.length - 1); // normalized [0,1]
+    const position = t * gradientWidthPct;
+    return {
+      position,
+      color: { ...hexToRgb(color), a: 1 }
+    };
+  });
+
+  const stops = [...visibleStops];
+
+  if (gradientWidthPct < 1) {
+    const lastColor = visibleStops[visibleStops.length - 1].color;
+
+    // Add a hard stop at the cutoff
+    stops.push({
+      position: gradientWidthPct,
+      color: lastColor
+    });
+
+    // Add a fully transparent stop just after
+    stops.push({
+      position: gradientWidthPct + 0.0001, // minimal jump to create a hard edge
+      color: { ...lastColor, a: 0 }
+    });
+
+    // Fully transparent at end
+    stops.push({
+      position: 1,
+      color: { ...lastColor, a: 0 }
+    });
+
+    // Optional: also make the start transparent before gradient begins
+    stops.unshift({
+      position: 0,
+      color: { ...visibleStops[0].color, a: 0 }
+    });
+  }
+
+  return {
+    type: "gradient-linear",
+    gradientHandlePositions: [
+      handleOverride ? { x: 0, y: 0.5 } : { x: 0, y: 0 },
+      { x: 1, y: 1 },
+      handleOverride ? { x: 0, y: 0 } : { x: 0.5, y: -0.5 }
+    ],
+    gradientStops: stops
+  };
+};
 
 export const getFigmaSwatchPaint = (swatch: Swatch) => {
   if (swatch.type === "gradient") {
     return getFigmaGradient(swatch.gradient);
   } else {
     return swatch.solid;
+  }
+};
+
+export const getPollBarPaint = (value: string | string[], percentage: number) => {
+  if (Array.isArray(value)) {
+    return getFigmaGradient(value, percentage, true);
+  } else {
+    return getFigmaGradient([value, value], percentage, true);
   }
 };
 
@@ -128,4 +169,13 @@ export const formatDate = (dateString: string) => {
   const month = months[date.getMonth()];
 
   return `${dayName}, ${month.slice(0, 3)} ${day}, ${year} at ${formatTime(dateString)}`;
+};
+
+export const capitalize = (str: string): string => {
+  return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+};
+
+export const prettyPercent = (value: number, decimals = 0): string => {
+  if (isNaN(value)) return "0%";
+  return `${(value * 100).toFixed(decimals)}%`;
 };

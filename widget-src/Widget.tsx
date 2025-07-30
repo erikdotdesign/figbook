@@ -7,7 +7,7 @@ const { widget } = figma;
 const { AutoLayout, useSyncedState, useSyncedMap, useEffect, Image } = widget;
 
 const Widget = () => {
-  const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("light"));
+  const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("dark"));
   const postsMap = useSyncedMap<Post>("posts");
   const imageMap = useSyncedMap<any>("imageMap");
 

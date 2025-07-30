@@ -14,7 +14,8 @@ export const lightThemeColors = {
     z0: "#ffffff",
     z1: "#F7F7F7",
     z2: "#EFEFEF",
-    z3: "#E6E6E6"
+    z3: "#E6E6E6",
+    glass: getTranslucentColor("#000000", 0.1)
   },
   border: {
     z0: "#EBEBEB",
@@ -52,7 +53,8 @@ export const darkThemeColors = {
     z0: "#121212",
     z1: "#1E1E1E",
     z2: "#2A2A2A",
-    z3: "#363636"
+    z3: "#363636",
+    glass: getTranslucentColor("#ffffff", 0.1)
   },
   border: {
     z0: "#252525",

@@ -72,6 +72,10 @@ const App = () => {
           gradient: defaultGradient2
         }
       }
+    },
+    votes: {
+      a: [],
+      b: []
     }
   });
   const [photo, setPhoto] = useState<Photo>({

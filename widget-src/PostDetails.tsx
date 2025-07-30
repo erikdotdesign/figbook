@@ -1,10 +1,11 @@
-import { EventPost, PhotoPost, Post, ShoutPost, StatusPost, SwatchPost } from "../types";
+import { EventPost, PhotoPost, PollPost, Post, ShoutPost, StatusPost, SwatchPost } from "../types";
 import { ThemedStyle } from "./style";
 import PostShout from "./PostShout";
 import PostPhoto from "./PostPhoto";
 import PostSwatch from "./PostSwatch";
 import PostStatus from "./PostStatus";
 import PostEvent from "./PostEvent";
+import PostPoll from "./PostPoll";
 
 const PostDetails = ({
   style,
@@ -42,6 +43,13 @@ const PostDetails = ({
         <PostEvent
           style={style}
           post={post as EventPost}
+          postsMap={postsMap} />
+      )
+    case "poll":
+      return (
+        <PostPoll
+          style={style}
+          post={post as PollPost}
           postsMap={postsMap} />
       )
     case "swatch":

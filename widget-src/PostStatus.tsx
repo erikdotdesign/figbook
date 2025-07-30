@@ -16,13 +16,33 @@ const PostStatus = ({
   const gradientPaint = getFigmaGradient(backgroundGradient);
   return (
     <AutoLayout
+      overflow="hidden"
       direction="vertical"
       width="fill-parent"
       height="hug-contents"
       cornerRadius={style.cornerRadius.large}
-      fill={gradientPaint}
+      // fill={gradientPaint}
       stroke={style.color.border.glass}
       strokeWidth={style.strokeWidth.medium}>
+      <AutoLayout
+        positioning="absolute"
+        width={736}
+        height={460}
+        verticalAlignItems="center"
+        horizontalAlignItems="center"
+        effect={{
+          type: "layer-blur",
+          blur: 1000
+        }}>
+        <Text
+          width="fill-parent"
+          height="fill-parent"
+          fontSize={800}
+          verticalAlignText="center"
+          horizontalAlignText="center">
+          { status }
+        </Text>
+      </AutoLayout>
       <AutoLayout
         wrap
         spacing="auto"

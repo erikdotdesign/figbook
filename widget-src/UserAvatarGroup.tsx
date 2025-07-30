@@ -42,13 +42,14 @@ const UserAvatarGroup = ({
         : placeholder
           ? <TextSubheader
               style={style}
+              lineHeight={48}
               {...placeholderProps}>
-              No reservations
+              { placeholder }
             </TextSubheader>
           : null
       }
       {
-        users.length > 0
+        users.length > 3
         ? <AutoLayout
             width={48}
             height={48}

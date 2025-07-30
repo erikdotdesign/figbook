@@ -62,10 +62,16 @@ export type PollOptions = {
   b: PollOption;
 };
 
+export type PollVotes = {
+  a: User[];
+  b: User[];
+};
+
 export type Poll = {
   type: PollType;
   title: string;
   options: PollOptions;
+  votes: PollVotes;
 };
 
 export type PostBase = {
