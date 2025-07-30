@@ -97,7 +97,7 @@ const PostPoll = ({
           <TextSubheader
             style={style}
             fill={style.color.text.lighter}>
-            { `${poll.votes.a.length + poll.votes.b.length} votes • ${ capitalize(poll.type) } Poll` }
+            { `${totalVotes} ${totalVotes === 1 ? "vote" : "votes"} • ${ capitalize(poll.type) } Poll` }
           </TextSubheader>
         </AutoLayout>
       </AutoLayout>
@@ -174,7 +174,8 @@ const PostPoll = ({
                 </AutoLayout>
                 <AutoLayout
                   width="fill-parent"
-                  direction="horizontal">
+                  direction="horizontal"
+                  verticalAlignItems="center">
                   <UserAvatarGroup
                     style={style}
                     users={votes}
@@ -191,8 +192,9 @@ const PostPoll = ({
                     ? <TextSubheader
                         style={style}
                         width="hug-contents"
-                        horizontalAlignText="right">
-                        { `${votesCount} ${votesCount > 1 ? "votes" : "vote"}` }
+                        horizontalAlignText="right"
+                        fontWeight={style.fontWeight.normal}>
+                        { `${votesCount} ${votesCount === 1 ? "vote" : "votes"}` }
                       </TextSubheader>
                     : null
                   }

@@ -43,6 +43,7 @@ const UserAvatarGroup = ({
           ? <TextSubheader
               style={style}
               lineHeight={48}
+              fontWeight={style.fontWeight.normal}
               {...placeholderProps}>
               { placeholder }
             </TextSubheader>
