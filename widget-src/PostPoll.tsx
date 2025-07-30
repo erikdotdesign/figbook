@@ -29,27 +29,38 @@ const PostPoll = ({
 
   const handleVote = (option: "a" | "b") => {
     const currentUser = figma.currentUser;
-    if (currentUser) {
-      const newPost = {
-        ...post,
-        poll: {
-          ...post.poll,
-          votes: {
-            ...post.poll.votes,
-            [option]: [
-              ...post.poll.votes[option],
-              { 
-                id: currentUser.id,
-                name: currentUser.name,
-                photo: currentUser.photoUrl
-              }
-            ]
-          }
-        }
-      };
-      postsMap.set(post.id, newPost);
-      console.log(newPost);
-    }
+    if (!currentUser) return;
+
+    const { a, b } = post.poll.votes;
+    const userId = currentUser.id;
+
+    const alreadyVotedForOption = post.poll.votes[option].some(vote => vote.id === userId);
+    if (alreadyVotedForOption) return;
+
+    // Remove user from both a and b vote lists
+    const newVotesA = a.filter(vote => vote.id !== userId);
+    const newVotesB = b.filter(vote => vote.id !== userId);
+
+    // Add user to the selected option
+    const user = {
+      id: userId,
+      name: currentUser.name,
+      photo: currentUser.photoUrl
+    };
+    const updatedVotes = {
+      a: option === "a" ? [...newVotesA, user] : newVotesA,
+      b: option === "b" ? [...newVotesB, user] : newVotesB
+    };
+
+    const newPost = {
+      ...post,
+      poll: {
+        ...post.poll,
+        votes: updatedVotes
+      }
+    };
+
+    postsMap.set(post.id, newPost);
   };
 
   return (
