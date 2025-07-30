@@ -4,7 +4,7 @@ import { ThemedStyle } from "./style";
 import TextHeader from "./TextHeader";
 
 const { widget } = figma;
-const { AutoLayout, Text } = widget;
+const { AutoLayout } = widget;
 
 const PostShout = ({
   style,
@@ -18,6 +18,7 @@ const PostShout = ({
     <AutoLayout
       width="fill-parent"
       height="hug-contents"
+      minHeight={198}
       padding={style.padding.medium}
       cornerRadius={style.cornerRadius.large}
       fill={getFigmaSwatchPaint(background as Swatch)}
@@ -25,7 +26,8 @@ const PostShout = ({
       strokeWidth={style.strokeWidth.medium}>
       <TextHeader
         style={style}
-        minHeight={198}
+        width="fill-parent"
+        height="fill-parent"
         verticalAlignText="center"
         horizontalAlignText="center"
         fontWeight={style.fontWeight.normal}

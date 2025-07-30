@@ -87,4 +87,45 @@ export const getFigmaSwatchPaint = (swatch: Swatch) => {
   } else {
     return swatch.solid;
   }
-}
+};
+
+export const getDayName = (dateString: string) => {
+  const date = new Date(dateString);
+  const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const dayIndex = date.getDay();
+  return dayNames[dayIndex];
+};
+
+export const getAbbrDayName = (dateString: string) => {
+  const dayName = getDayName(dateString);
+  return dayName.slice(0, 3);
+};
+
+export const formatTime = (dateString: string): string => {
+  const date = new Date(dateString);
+
+  let hours = date.getHours();
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+
+  return `${hours}:${minutes} ${ampm}`;
+};
+
+export const formatDate = (dateString: string) => {
+  const date = new Date(dateString);
+
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  const dayName = getAbbrDayName(dateString);
+  const day = date.getDate();
+  const year = date.getFullYear();
+  const month = months[date.getMonth()];
+
+  return `${dayName}, ${month.slice(0, 3)} ${day}, ${year} at ${formatTime(dateString)}`;
+};

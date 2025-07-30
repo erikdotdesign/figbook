@@ -1,17 +1,20 @@
-import { PhotoPost, Post, ShoutPost, StatusPost, SwatchPost } from "../types";
+import { EventPost, PhotoPost, Post, ShoutPost, StatusPost, SwatchPost } from "../types";
 import { ThemedStyle } from "./style";
 import PostShout from "./PostShout";
 import PostPhoto from "./PostPhoto";
 import PostSwatch from "./PostSwatch";
 import PostStatus from "./PostStatus";
+import PostEvent from "./PostEvent";
 
 const PostDetails = ({
   style,
   post,
+  postsMap,
   imageMap
 }: {
   style: ThemedStyle;
   post: Post;
+  postsMap: any;
   imageMap: any;
 }) => {
   switch(post.type) {
@@ -33,6 +36,13 @@ const PostDetails = ({
           style={style}
           photo={(post as PhotoPost).photo}
           imageMap={imageMap} />
+      )
+    case "event":
+      return (
+        <PostEvent
+          style={style}
+          post={post as EventPost}
+          postsMap={postsMap} />
       )
     case "swatch":
       return (

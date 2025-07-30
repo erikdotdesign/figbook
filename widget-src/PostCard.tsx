@@ -28,6 +28,7 @@ const PostCard = ({
       <PostDetails
         style={style}
         post={post}
+        postsMap={postsMap}
         imageMap={imageMap} />
       <ReactionBar
         style={style}
