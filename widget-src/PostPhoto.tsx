@@ -13,7 +13,7 @@ const PostPhoto = ({
   photo: Photo;
   imageMap: any;
 }) => {
-  const detailsWidth = 800 - 64;
+  const detailsWidth = 800 - (style.padding.medium * 2);
   const imageHeight = detailsWidth / (3 / 2);
   return (
     <AutoLayout

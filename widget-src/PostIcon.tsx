@@ -27,7 +27,7 @@ const PostIcon = ({
       horizontalAlignItems="center"
       verticalAlignItems="center"
       padding={style.padding.shmedium}
-      fill={style.color.primary}
+      fill={style.color.bg.z2}
       {...props}>
       <SVG
         width={48}

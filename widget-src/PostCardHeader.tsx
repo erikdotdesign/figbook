@@ -1,6 +1,8 @@
 import { Post } from "../types";
 import { ThemedStyle } from "./style";
 import UserAvatar from "./UserAvatar";
+import TextHeader from "./TextHeader";
+import TextSubheader from "./TextSubheader";
 
 const { widget } = figma;
 const { AutoLayout, Text } = widget;
@@ -27,26 +29,12 @@ const PostCardHeader = ({
         direction="vertical"
         width="fill-parent"
         height="hug-contents">
-        <Text
-          width="fill-parent"
-          height="hug-contents"
-          fontFamily={style.fontFamily.sansSerif}
-          fontWeight={style.fontWeight.bold}
-          fontSize={style.fontSize.large}
-          lineHeight={style.lineHeight.large}
-          fill={style.color.text.base}>
+        <TextHeader style={style}>
           { post.user.name }
-        </Text>
-        <Text
-          width="fill-parent"
-          height="hug-contents"
-          fontFamily={style.fontFamily.sansSerif}
-          fontWeight={style.fontWeight.medium}
-          fontSize={style.fontSize.medium}
-          lineHeight={style.lineHeight.medium}
-          fill={style.color.text.lighter}>
+        </TextHeader>
+        <TextSubheader style={style}>
           { post.timestamp }
-        </Text>
+        </TextSubheader>
       </AutoLayout>
     </AutoLayout>
   )

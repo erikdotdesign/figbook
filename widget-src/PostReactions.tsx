@@ -2,6 +2,7 @@ import { Post } from "../types";
 import { ThemedStyle } from "./style";
 import UserAvatar from "./UserAvatar";
 import ReactionEmoji from "./ReactionEmoji";
+import TextSubheader from "./TextSubheader";
 
 const { widget } = figma;
 const { AutoLayout, Text } = widget;
@@ -42,18 +43,13 @@ const PostReactions = ({
                 reactionType={reaction.type} />
             </AutoLayout>
           ))
-        : <Text
-            width="fill-parent"
-            height="hug-contents"
-            verticalAlignText="center"
-            horizontalAlignText="center"
-            fontFamily={style.fontFamily.sansSerif}
-            fontWeight={style.fontWeight.normal}
-            fontSize={style.fontSize.large}
+        : <TextSubheader 
+            style={style}
             lineHeight={72}
-            fill={style.color.text.lighter}>
+            verticalAlignText="center"
+            horizontalAlignText="center">
             No reactions 😢
-          </Text>
+          </TextSubheader>
       }
     </AutoLayout>
   )

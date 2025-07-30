@@ -1,10 +1,9 @@
-import { PhotoPost, Post, ShoutPost, SwatchPost } from "../types";
+import { PhotoPost, Post, ShoutPost, StatusPost, SwatchPost } from "../types";
 import { ThemedStyle } from "./style";
 import PostShout from "./PostShout";
 import PostPhoto from "./PostPhoto";
 import PostSwatch from "./PostSwatch";
-
-const { widget } = figma;
+import PostStatus from "./PostStatus";
 
 const PostDetails = ({
   style,
@@ -21,6 +20,12 @@ const PostDetails = ({
         <PostShout
           style={style}
           shout={(post as ShoutPost).shout} />
+      )
+    case "status":
+      return (
+        <PostStatus
+          style={style}
+          status={(post as StatusPost).status} />
       )
     case "photo":
       return (

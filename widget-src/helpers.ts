@@ -23,19 +23,6 @@ export const getReactionEmoji = (reactionType: ReactionType) => {
   }
 };
 
-// gradient paint typings are off
-export const getFigmaGradient = (gradient: SwatchGradient): any => ({
-  type: "gradient-linear",
-  gradientHandlePositions: [
-    { x: 0, y: 0 },
-    { x: 1, y: 1 },
-    { x: 0.5, y: -0.5 }
-  ],
-  gradientStops: gradient.map((color, index) => ({
-    position: index, color: { ...hexToRgb(color), a: 1 }
-  }))
-});
-
 export const getReadableTextColor = (
   background: string | string[]
 ): "#000" | "#fff" => {
@@ -64,13 +51,40 @@ export const getReadableTextColor = (
   }
 };
 
-export const getBackgroundSwatch = (theme: ThemeType, swatch: Swatch): Swatch => {
+export const getBackgroundColor = (theme: ThemeType, color: string | string[]) => {
   const updateColor = (color: string) => {
     return chroma(color).set("hsl.l", theme === "light" ? 0.95 : 0.12).hex()
   };
-  return {
-    ...swatch,
-    solid: updateColor(swatch.solid),
-    gradient: swatch.gradient.map((color) => updateColor(color))
+  if (Array.isArray(color)) {
+    return color.map((c) => updateColor(c));
+  } else {
+    return updateColor(color);
   }
 };
+
+export const getBackgroundSwatch = (theme: ThemeType, swatch: Swatch): Swatch => ({
+  ...swatch,
+  solid: getBackgroundColor(theme, swatch.solid),
+  gradient: getBackgroundColor(theme, swatch.gradient)
+});
+
+// gradient paint typings are off
+export const getFigmaGradient = (gradient: SwatchGradient): any => ({
+  type: "gradient-linear",
+  gradientHandlePositions: [
+    { x: 0, y: 0 },
+    { x: 1, y: 1 },
+    { x: 0.5, y: -0.5 }
+  ],
+  gradientStops: gradient.map((color, index) => ({
+    position: index, color: { ...hexToRgb(color), a: 1 }
+  }))
+});
+
+export const getFigmaSwatchPaint = (swatch: Swatch) => {
+  if (swatch.type === "gradient") {
+    return getFigmaGradient(swatch.gradient);
+  } else {
+    return swatch.solid;
+  }
+}

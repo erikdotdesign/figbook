@@ -82,14 +82,9 @@ const App = () => {
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    // Preview in UI
     const reader = new FileReader();
     reader.onload = () => setPhoto({name: file.name, url: reader.result as string});
     reader.readAsDataURL(file);
-    // Send to plugin
-    // const bytes = new Uint8Array(await file.arrayBuffer());
-    // parent.postMessage({ pluginMessage: { type: 'upload-image', bytes } }, '*');
   };
 
   const handleSharePost = () => {

@@ -1,6 +1,7 @@
-import { Shout } from "../types";
-import { getFigmaGradient, getReadableTextColor } from "./helpers";
+import { Shout, Swatch } from "../types";
+import { getReadableTextColor, getFigmaSwatchPaint } from "./helpers";
 import { ThemedStyle } from "./style";
+import TextHeader from "./TextHeader";
 
 const { widget } = figma;
 const { AutoLayout, Text } = widget;
@@ -19,19 +20,18 @@ const PostShout = ({
       height="hug-contents"
       padding={style.padding.medium}
       cornerRadius={style.cornerRadius.large}
-      fill={ background.type === "solid" ? background.solid : getFigmaGradient(background.gradient) }>
-      <Text
-        width="fill-parent"
-        height="hug-contents"
+      fill={getFigmaSwatchPaint(background as Swatch)}
+      stroke={style.color.border.glass}
+      strokeWidth={style.strokeWidth.medium}>
+      <TextHeader
+        style={style}
+        minHeight={198}
         verticalAlignText="center"
         horizontalAlignText="center"
-        fontFamily={style.fontFamily.sansSerif}
         fontWeight={style.fontWeight.normal}
-        fontSize={style.fontSize.large}
-        lineHeight={style.lineHeight.large}
         fill={getReadableTextColor(background[background.type])}>
         { text }
-      </Text>
+      </TextHeader>
     </AutoLayout>
   )
 }

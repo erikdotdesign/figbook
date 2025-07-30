@@ -3,7 +3,7 @@ import chroma from "chroma-js";
 const lightTextBase = "#000000";
 const darkTextBase = "#ffffff";
 
-const getAlphaText = (base: string, alpha: number) => {
+const getTranslucentColor = (base: string, alpha: number) => {
   return chroma(base).alpha(alpha).hex();
 }
 
@@ -20,7 +20,8 @@ export const lightThemeColors = {
     z0: "#EBEBEB",
     z1: "#E3E3E3",
     z2: "#DCDCDC",
-    z3: "#D4D4D4"
+    z3: "#D4D4D4",
+    glass: getTranslucentColor("#000000", 0.1)
   },
   blue: "#0288D1",
   green: "#2E7D32",
@@ -38,8 +39,8 @@ export const lightThemeColors = {
   },
   text: {
     base: lightTextBase,
-    light: getAlphaText(lightTextBase, 0.75),
-    lighter: getAlphaText(lightTextBase, 0.5),
+    light: getTranslucentColor(lightTextBase, 0.75),
+    lighter: getTranslucentColor(lightTextBase, 0.5),
     baseOnPrimary: darkTextBase
   }
 }
@@ -57,7 +58,8 @@ export const darkThemeColors = {
     z0: "#252525",
     z1: "#303030",
     z2: "#3B3B3B",
-    z3: "#464646"
+    z3: "#464646",
+    glass: getTranslucentColor("#ffffff", 0.1)
   },
   blue: "#29B6F6",
   green: "#66BB6A",
@@ -75,8 +77,8 @@ export const darkThemeColors = {
   },
   text: {
     base: darkTextBase,
-    light: getAlphaText(darkTextBase, 0.75),
-    lighter: getAlphaText(darkTextBase, 0.5),
+    light: getTranslucentColor(darkTextBase, 0.75),
+    lighter: getTranslucentColor(darkTextBase, 0.5),
     baseOnPrimary: lightTextBase
   }
 }
