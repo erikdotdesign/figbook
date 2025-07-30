@@ -64,8 +64,9 @@ const NewPostCard = ({
           horizontal: style.padding.medium
         }}>
         {
-          Array(2).fill("").map(() => (
+          Array(2).fill("").map((v, i) => (
             <AutoLayout
+              key={i}
               width={144}
               height={72}
               fill={backgroundPaint}

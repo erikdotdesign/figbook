@@ -179,3 +179,14 @@ export const prettyPercent = (value: number, decimals = 0): string => {
   if (isNaN(value)) return "0%";
   return `${(value * 100).toFixed(decimals)}%`;
 };
+
+export const ensureImageIsRenderable = async (image: Image) => {
+  const node = figma.createEllipse();
+  node.resize(1, 1);
+  node.fills = [{ type: 'IMAGE', scaleMode: 'FILL', imageHash: image.hash }];
+  node.x = -1000;
+  node.y = -1000;
+  figma.currentPage.appendChild(node);
+  await new Promise((res) => setTimeout(res, 5)); // ~5ms usually sufficient
+  node.remove();
+};

@@ -18,6 +18,7 @@
   --color-border-z1: #E3E3E3;
   --color-border-z2: #DCDCDC;
   --color-border-z3: #D4D4D4;
+  --color-border-glass: color-mix(in srgb, #000000 10%, transparent);
   --color-blue: #0288D1;
   --color-blue-hover: #026FA8;
   --color-green: #2E7D32;
@@ -47,6 +48,7 @@
   --color-border-z1: #303030;
   --color-border-z2: #3B3B3B;
   --color-border-z3: #464646;
+  --color-border-glass: color-mix(in srgb, #ffffff 10%, transparent);
   --color-blue: #29B6F6;
   --color-blue-hover: #4FC3F7;
   --color-green: #66BB6A;
@@ -125,16 +127,21 @@
     bottom: 0;
     background-repeat: no-repeat;
     background-position: center;
+    border-radius: var(--border-radius);
   }
 
   :first-child {
     background-size: cover;
-    filter: blur(50px);
   }
 
   :last-child {
     background-size: contain;
+    box-shadow: 0 0 0 1px inset var(--color-border-glass);
   }
+}
+
+.h-pointer {
+  cursor: pointer;
 }
 
 em-emoji-picker {

@@ -132,6 +132,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
+
+  &:hover {
+    svg {
+      fill: var(--color-text-light);
+    }
+  }
 
   svg {
     fill: var(--color-text-lighter);
@@ -147,5 +154,6 @@
 
   &.c-control__addon--read-only {
     pointer-events: none;
+    cursor: none;
   }
 }

@@ -1,6 +1,6 @@
 import { Post, PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType, User } from "../types";
 import React, { useEffect, useState, useRef } from 'react';
-import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost } from './helpers';
+import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost, resizeImage } from './helpers';
 import './App.css';
 import PostTypeSelector from './PostTypeSelector';
 import Control from './Control';
@@ -86,8 +86,9 @@ const App = () => {
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const resizedString = await resizeImage(file, 1000, 1000); // max 2000x2000, adjust as needed
     const reader = new FileReader();
-    reader.onload = () => setPhoto({name: file.name, url: reader.result as string});
+    reader.onload = () => setPhoto({name: file.name, url: resizedString as string});
     reader.readAsDataURL(file);
   };
 

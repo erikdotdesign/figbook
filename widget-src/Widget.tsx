@@ -1,4 +1,5 @@
 import { PhotoPost, Post } from "../types";
+import { ensureImageIsRenderable } from "./helpers";
 import { getThemedStyle, ThemedStyle } from "./style";
 import NewPostCard from "./NewPostCard";
 import PostCard from "./PostCard";
@@ -7,7 +8,7 @@ const { widget } = figma;
 const { AutoLayout, useSyncedState, useSyncedMap, useEffect, Image } = widget;
 
 const Widget = () => {
-  const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("dark"));
+  const [style, setStyle] = useSyncedState<ThemedStyle>("style", getThemedStyle("light"));
   const postsMap = useSyncedMap<Post>("posts");
   const imageMap = useSyncedMap<any>("imageMap");
 
@@ -18,6 +19,7 @@ const Widget = () => {
         const base64 = (post as PhotoPost).photo.url.split(',')[1];
         const data = figma.base64Decode(base64);
         const image = figma.createImage(data);
+        await ensureImageIsRenderable(image);
         imageMap.set(post.id, image.hash);
         postsMap.set(post.id, {
           ...post,

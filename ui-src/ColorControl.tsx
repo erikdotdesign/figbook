@@ -13,7 +13,8 @@ const ColorControl = ({
       width: 24,
       height: 24,
       borderRadius: 100,
-      background: props.value as string
+      background: props.value as string,
+      cursor: 'pointer'
     }} />
   );
   return (
@@ -23,7 +24,7 @@ const ColorControl = ({
       as="input"
       type="color"
       replacement={
-        <div className="c-control__input">
+        <div className="c-control__input h-pointer">
           { small 
             ? colorIcon
             : props.value 
@@ -31,11 +32,11 @@ const ColorControl = ({
         </div>
       }
       right={
-        !small
-        ? colorIcon
-        : null
+        small
+        ? null
+        : colorIcon
       }
-      rightReadOnly={true} />
+      rightReadOnly={false} />
   )
 }
 

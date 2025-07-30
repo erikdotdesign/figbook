@@ -43,18 +43,26 @@ const PhotoControls = ({
           rightReadOnly={photo.url === ""}
           leftReadOnly={true}
           replacement={
-            <div className='c-control__input c-control__input--right'>
+            <div className='c-control__input h-pointer c-control__input--right'>
               { photo.name }
             </div>
           } />
-        <div className="c-app__image-preview">
-          <div style={{
-              backgroundImage: `url(${photo.url})`
-            }} />
-          <div style={{
-              backgroundImage: `url(${photo.url})`
-            }} />
-        </div>
+        {
+          photo.url
+          ? <div className="c-app__image-preview">
+              <div style={{
+                  backgroundImage: `url(${photo.url})`
+                }} />
+              <div style={{
+                background: `rgba(0,0,0,0.5)`,
+                backdropFilter: `blur(25px)`
+              }} />
+              <div style={{
+                  backgroundImage: `url(${photo.url})`
+                }} />
+            </div>
+          : null
+        }
       </>
     : null
   )
