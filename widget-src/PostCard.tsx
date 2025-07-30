@@ -5,6 +5,7 @@ import PostCardHeader from "./PostCardHeader";
 import ReactionBar from "./ReactionBar";
 import PostReactions from "./PostReactions";
 import PostDetails from "./PostDetails";
+import PostCardFooter from "./PostCardFooter";
 
 const { widget } = figma;
 const { AutoLayout, Text } = widget;
@@ -35,6 +36,9 @@ const PostCard = ({
         post={post}
         postsMap={postsMap} />
       <PostReactions
+        style={style}
+        post={post} />
+      <PostCardFooter
         style={style}
         post={post} />
     </Card>

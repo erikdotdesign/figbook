@@ -40,11 +40,17 @@ const Widget = () => {
   });
 
   return (
-    <AutoLayout>
+    <AutoLayout
+      spacing={style.spacing.large * 2}>
       <NewPostCard style={style} />
       {
         postsMap.size > 0
-        ? [...postsMap.entries()].map(([id, post]) => (
+        ? [...postsMap.entries()]
+            .sort((a, b) => {
+              const postA = a[1];
+              const postB = b[1];
+              return postA.timestamp - postB.timestamp; // oldest first
+            }).map(([id, post]) => (
             <PostCard
               key={post.id}
               style={style}

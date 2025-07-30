@@ -130,19 +130,19 @@ export const getPollBarPaint = (value: string | string[], percentage: number) =>
   }
 };
 
-export const getDayName = (dateString: string) => {
+export const getDayName = (dateString: string  | number) => {
   const date = new Date(dateString);
   const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const dayIndex = date.getDay();
   return dayNames[dayIndex];
 };
 
-export const getAbbrDayName = (dateString: string) => {
+export const getAbbrDayName = (dateString: string  | number) => {
   const dayName = getDayName(dateString);
   return dayName.slice(0, 3);
 };
 
-export const formatTime = (dateString: string): string => {
+export const formatTime = (dateString: string | number): string => {
   const date = new Date(dateString);
 
   let hours = date.getHours();
@@ -155,7 +155,7 @@ export const formatTime = (dateString: string): string => {
   return `${hours}:${minutes} ${ampm}`;
 };
 
-export const formatDate = (dateString: string) => {
+export const formatDate = (dateString: string | number, short: boolean = false) => {
   const date = new Date(dateString);
 
   const months = [
@@ -163,12 +163,15 @@ export const formatDate = (dateString: string) => {
     "July", "August", "September", "October", "November", "December"
   ];
 
-  const dayName = getAbbrDayName(dateString);
+  const abbrDayName = getAbbrDayName(dateString);
   const day = date.getDate();
   const year = date.getFullYear();
   const month = months[date.getMonth()];
 
-  return `${dayName}, ${month.slice(0, 3)} ${day}, ${year} at ${formatTime(dateString)}`;
+  const fullString = `${abbrDayName}, ${month.slice(0, 3)} ${day}, ${year} at ${formatTime(dateString)}`;
+  const shortString = `${abbrDayName}, ${formatTime(dateString)}`;
+
+  return short ? shortString : fullString;
 };
 
 export const capitalize = (str: string): string => {

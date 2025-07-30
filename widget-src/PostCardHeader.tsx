@@ -1,11 +1,12 @@
 import { Post } from "../types";
+import { formatDate } from "./helpers";
 import { ThemedStyle } from "./style";
 import UserAvatar from "./UserAvatar";
 import TextHeader from "./TextHeader";
 import TextSubheader from "./TextSubheader";
 
 const { widget } = figma;
-const { AutoLayout, Text } = widget;
+const { AutoLayout } = widget;
 
 const PostCardHeader = ({
   style,
@@ -33,7 +34,7 @@ const PostCardHeader = ({
           { post.user.name }
         </TextHeader>
         <TextSubheader style={style}>
-          { post.timestamp }
+          { `${formatDate(post.timestamp, true)}` }
         </TextSubheader>
       </AutoLayout>
     </AutoLayout>
