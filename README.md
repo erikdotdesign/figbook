@@ -14,7 +14,7 @@ Figbook is a social feed widget for Figma, built to let teams share, react, and 
 
 ## Features
 - Light & dark theme support for seamless integration with any canvas background.
-- Reactions built in: 👍 Like, ❤️ Love, 😂 Laugh, 😮 Wow, 😢 Sad, 😡 Angry.
+- Reactions built in: 👍 Like, 🩷️ Love, 😂 Laugh, 😮 Wow, 😢 Sad, 😠 Angry.
 - Fully multiplayer—anyone in the file can post, vote, or react in real time.
 
 Figbook makes it easy to bring expressive, low-friction collaboration into your design process.
