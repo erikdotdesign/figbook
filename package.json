@@ -1,7 +1,7 @@
 {
   "name": "figbook",
   "version": "1.0.0",
-  "description": "Your Figma widget",
+  "description": "Figma social feed widget",
   "scripts": {
     "test": "npm run tsc && npm run build",
     "format": "prettier --write .",
