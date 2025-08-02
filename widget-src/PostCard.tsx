@@ -7,9 +7,6 @@ import PostReactions from "./PostReactions";
 import PostDetails from "./PostDetails";
 import PostCardFooter from "./PostCardFooter";
 
-const { widget } = figma;
-const { AutoLayout, Text } = widget;
-
 const PostCard = ({
   style,
   post,

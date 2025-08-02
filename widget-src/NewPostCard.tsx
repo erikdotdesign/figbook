@@ -1,17 +1,25 @@
+import { ThemeType } from "../types";
 import { ThemedStyle } from "./style";
 import { getBackgroundColor, getFigmaGradient } from "./helpers";
 
 import Card from "./Card";
 import Logo from "./Logo";
 import Button from "./Button";
+import ThemeButton from "./ThemeButton";
 
 const { widget } = figma;
 const { AutoLayout } = widget;
 
 const NewPostCard = ({
-  style
+  style,
+  theme,
+  setTheme,
+  setStyle
 }: {
-  style: ThemedStyle
+  style: ThemedStyle;
+  theme: ThemeType;
+  setTheme: (theme: ThemeType) => void;
+  setStyle: (style: ThemedStyle) => void;
 }) => {
   const backgroundGradient = getBackgroundColor(style.theme, [style.color.blue, style.color.purple]);
   const backgroundPaint = getFigmaGradient(backgroundGradient);
@@ -75,6 +83,16 @@ const NewPostCard = ({
               strokeWidth={2} />
           ))
         }
+      </AutoLayout>
+      <AutoLayout
+        width="fill-parent"
+        height="hug-contents"
+        horizontalAlignItems="center">
+        <ThemeButton
+          style={style}
+          theme={theme}
+          setTheme={setTheme}
+          setStyle={setStyle} />
       </AutoLayout>
     </Card>
   )

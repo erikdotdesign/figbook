@@ -21,6 +21,8 @@ const Card = ({
       padding={style.padding.medium}
       cornerRadius={style.cornerRadius.xLarge}
       fill={style.color.bg.z0}
+      stroke={style.color.border.z0}
+      strokeWidth={2}
       spacing={style.spacing.large}
       {...props}>
       { children }
