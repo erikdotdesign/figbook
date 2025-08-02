@@ -44,8 +44,9 @@ const PostStatus = ({
         width="fill-parent"
         opacity={0.25}>
         {
-          Array(40).fill(status).map(() => (
+          Array(40).fill(status).map((s, i) => (
             <Text
+              key={i}
               width={92}
               height={92}
               fontSize={32}

@@ -83,7 +83,7 @@ export const resizeImage = (file: File, maxWidth: number, maxHeight: number): Pr
       ctx.drawImage(img, 0, 0, width, height);
 
       // Convert to base64 JPEG (you can also use "image/png")
-      const base64 = canvas.toDataURL("image/jpeg", 0.9);
+      const base64 = canvas.toDataURL("image/png", 0.9);
       resolve(base64);
     };
 
@@ -91,3 +91,40 @@ export const resizeImage = (file: File, maxWidth: number, maxHeight: number): Pr
     reader.readAsDataURL(file);
   });
 }
+
+export const getDummyUsers = (count: number = 3) => {
+  const dummyUsers = [{
+    id: uuidv4(),
+    name: 'David',
+    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=face'
+  },{
+    id: uuidv4(),
+    name: 'Mike',
+    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face'
+  },{
+    id: uuidv4(),
+    name: 'Alex',
+    photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face'
+  },{
+    id: uuidv4(),
+    name: 'Lisa',
+    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop&crop=face'
+  },{
+    id: uuidv4(),
+    name: 'Jessica',
+    photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face'
+  }];
+  const shuffled = [...dummyUsers].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
+};
+
+export const getDummyReactions = (count: number = 3, vibe = "happy") => {
+  const getVibe = {
+    happy: ["like", "love", "laugh", "wow"],
+    neutral: ["like", "love", "laugh", "wow", "sad", "angry"]
+  }
+  return getDummyUsers(count).map((user) => ({
+    type: getVibe[vibe].sort(() => 0.5 - Math.random())[0],
+    user
+  }))
+};

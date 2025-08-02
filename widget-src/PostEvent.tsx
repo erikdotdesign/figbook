@@ -50,6 +50,7 @@ const PostEvent = ({
       direction="horizontal"
       width="fill-parent"
       height="hug-contents"
+      verticalAlignItems="start"
       cornerRadius={style.cornerRadius.large}
       padding={style.padding.medium}
       spacing={style.spacing.large}

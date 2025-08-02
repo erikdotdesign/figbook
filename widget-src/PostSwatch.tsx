@@ -35,7 +35,7 @@ const PostSwatch = ({
         direction="horizontal"
         width="fill-parent"
         height="hug-contents"
-        verticalAlignItems="center"
+        verticalAlignItems="start"
         spacing={style.spacing.large}>
         <PostIcon
           style={style}

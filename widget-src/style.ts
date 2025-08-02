@@ -24,6 +24,10 @@ export const lightThemeColors = {
     z3: "#D4D4D4",
     glass: getTranslucentColor("#000000", 0.1)
   },
+  shadow: {
+    light: getTranslucentColor("#000000", 0.06),
+    medium: getTranslucentColor("#000000", 0.08)
+  },
   blue: "#0288D1",
   green: "#2E7D32",
   yellow: "#ED6C02",
@@ -63,6 +67,10 @@ export const darkThemeColors = {
     z2: "#3B3B3B",
     z3: "#464646",
     glass: getTranslucentColor("#ffffff", 0.1)
+  },
+  shadow: {
+    light: getTranslucentColor("#ffffff", 0.04),
+    medium: getTranslucentColor("#ffffff", 0.05)
   },
   blue: "#29B6F6",
   green: "#66BB6A",

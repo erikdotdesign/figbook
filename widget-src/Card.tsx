@@ -24,6 +24,12 @@ const Card = ({
       stroke={style.color.border.z0}
       strokeWidth={2}
       spacing={style.spacing.large}
+      effect={{
+        type: "drop-shadow",
+        color: style.color.shadow.medium,
+        offset: { x: 0, y: 2 },
+        blur: 4
+      }}
       {...props}>
       { children }
     </AutoLayout>

@@ -32,6 +32,7 @@ const Widget = () => {
       } else {
         postsMap.set(post.id, post);
       }
+      figma.closePlugin();
     }
   };
 

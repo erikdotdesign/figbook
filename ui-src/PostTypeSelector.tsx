@@ -6,7 +6,7 @@ const PostTypeSelector = ({
   ...props
 }) => {
   const options = [{
-    label: "Shout",
+    label: "Text",
     value: "shout"
   },{
     label: "Status",

@@ -1,6 +1,6 @@
-import { Post, PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType, User } from "../types";
+import { PostType, Shout, Photo, Swatch, Event, Poll, Status, PollType, User, Reaction } from "../types";
 import React, { useEffect, useState, useRef } from 'react';
-import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost, resizeImage } from './helpers';
+import { formatToYYYYMMDD, formatToHHMM, uuidv4, buildPost, resizeImage, getDummyUsers, getDummyReactions } from './helpers';
 import './App.css';
 import PostTypeSelector from './PostTypeSelector';
 import Control from './Control';
@@ -19,6 +19,8 @@ const defaultColor1 = lightThemeColors.blue;
 const defaultColor2 = lightThemeColors.purple;
 const defaultGradient1 = [lightThemeColors.blue, lightThemeColors.purple];
 const defaultGradient2 = [lightThemeColors.purple, lightThemeColors.red]; 
+
+const DEV_MODE = true;
 
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -42,7 +44,7 @@ const App = () => {
     time: formatToHHMM(Date.now()),
     name: "",
     location: "",
-    rsvps: []
+    rsvps: DEV_MODE ? getDummyUsers() : []
   });
   const [swatch, setSwatch] = useState<Swatch>({
     type: "solid",
@@ -74,8 +76,8 @@ const App = () => {
       }
     },
     votes: {
-      a: [],
-      b: []
+      a: DEV_MODE ? getDummyUsers() : [],
+      b: DEV_MODE ? getDummyUsers(2) : []
     }
   });
   const [photo, setPhoto] = useState<Photo>({
@@ -92,7 +94,71 @@ const App = () => {
     reader.readAsDataURL(file);
   };
 
+  const validateShout = (shout: Shout): string[] => {
+    const errors = [];
+    if (!shout.text.trim()) errors.push("Shout text is required.");
+    return errors;
+  };
+
+  const validatePhoto = (photo: Photo): string[] => {
+    const errors = [];
+    if (!photo.url) errors.push("Photo must be uploaded.");
+    return errors;
+  };
+
+  const validateEvent = (event: Event): string[] => {
+    const errors = [];
+    if (!event.name.trim()) errors.push("Event name is required.");
+    if (!event.location.trim()) errors.push("Event location is required.");
+    return errors;
+  };
+
+  const validatePoll = (poll: Poll): string[] => {
+    const errors = [];
+    if (!poll.title.trim()) errors.push("Poll title is required.");
+    if (poll.type === "text") {
+      if (!poll.options.a.text.trim()) errors.push("Option A is required.");
+      if (!poll.options.b.text.trim()) errors.push("Option B is required.");
+    } else if (poll.type === "swatch") {
+      if (!poll.options.a.swatch.name.trim()) errors.push("Swatch A name is required.");
+      if (!poll.options.b.swatch.name.trim()) errors.push("Swatch B name is required.");
+    }
+    return errors;
+  };
+
+  const validateSwatch = (swatch: Swatch): string[] => {
+    const errors = [];
+    if (!swatch.name.trim()) errors.push("Swatch name is required.");
+    return errors;
+  };
+
   const handleSharePost = () => {
+    let errors: string[] = [];
+
+    switch (postType) {
+      case "shout":
+        errors = validateShout(shout);
+        break;
+      case "photo":
+        errors = validatePhoto(photo);
+        break;
+      case "event":
+        errors = validateEvent(event);
+        break;
+      case "poll":
+        errors = validatePoll(poll);
+        break;
+      case "swatch":
+        errors = validateSwatch(swatch);
+        break;
+      // add more cases if needed
+    }
+
+    if (errors.length > 0) {
+      alert("Please fix the following:\n" + errors.join("\n"));
+      return;
+    }
+
     const postDetails = {
       shout,
       status,
@@ -106,7 +172,7 @@ const App = () => {
       id: uuidv4(), 
       timestamp: Date.now(), 
       user: postUser, 
-      reactions: [], 
+      reactions: DEV_MODE ? getDummyReactions() as Reaction[] : [], 
       details: postDetails[postType]
     });
     parent.postMessage?.({ pluginMessage: {
@@ -186,7 +252,7 @@ const App = () => {
         <Button
           type="primary"
           onClick={handleSharePost}>
-          Share
+          Post
         </Button>
       </div>
     </main>

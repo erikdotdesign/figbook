@@ -190,6 +190,6 @@ export const ensureImageIsRenderable = async (image: Image) => {
   node.x = -1000;
   node.y = -1000;
   figma.currentPage.appendChild(node);
-  await new Promise((res) => setTimeout(res, 5)); // ~5ms usually sufficient
+  await new Promise((res) => setTimeout(res, 250));
   node.remove();
 };

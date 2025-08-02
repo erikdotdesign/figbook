@@ -78,7 +78,7 @@ const PostPoll = ({
         direction="horizontal"
         width="fill-parent"
         height="hug-contents"
-        verticalAlignItems="center"
+        verticalAlignItems="start"
         spacing={style.spacing.large}>
         <PostIcon
           style={style}
@@ -119,6 +119,7 @@ const PostPoll = ({
 
             return (
               <AutoLayout
+                key={index}
                 direction="vertical"
                 width="fill-parent"
                 height="hug-contents"
