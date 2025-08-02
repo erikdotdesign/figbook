@@ -20,7 +20,7 @@ const defaultColor2 = lightThemeColors.purple;
 const defaultGradient1 = [lightThemeColors.blue, lightThemeColors.purple];
 const defaultGradient2 = [lightThemeColors.purple, lightThemeColors.red]; 
 
-const DEV_MODE = true;
+const DEV_MODE = false;
 
 const App = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
